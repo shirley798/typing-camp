@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打字训练营 · 章节闯关式数字 / 英文 / 中文拼音训练</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230b1220'/%3E%3Crect x='7' y='7' width='50' height='50' rx='9' fill='none' stroke='%23f5c451' stroke-width='4'/%3E%3Crect x='15' y='15' width='14' height='14' rx='3' fill='%234c8dff'/%3E%3Crect x='33' y='15' width='14' height='14' rx='3' fill='%2346c872'/%3E%3Crect x='15' y='33' width='14' height='14' rx='3' fill='%234c8dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* ============ tokens ============ */
+:root{
+  --bg:#0b1220;
+  --bg2:#0e1728;
+  --panel:#141f35;
+  --panel2:#1a2740;
+  --line:rgba(255,255,255,.09);
+  --text:#e8eef8;
+  --muted:#8ba0c2;
+  --dim:#5d7194;
+  --gold:#f5c451;
+  --amber:#e58b2e;
+  --teal:#2fb3a0;
+  --green:#46c872;
+  --red:#f2645a;
+  --idx:#4c8dff;
+  --mid:#46c872;
+  --rng:#e58b2e;
+  --pky:#b07cf0;
+  --thb:#3fc8d8;
+  --mono:'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 50% -160px, rgba(245,196,81,.07), transparent 70%),
+    radial-gradient(700px 400px at 100% 110%, rgba(76,141,255,.05), transparent 70%);
+  background-repeat:no-repeat;
+}
+button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:inherit}
+.hidden{display:none!important}
+
+/* ============ header ============ */
+.site-head{
+  display:flex;align-items:center;gap:12px;
+  padding:18px 28px;
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:30;
+  background:rgba(11,18,32,.82);
+  backdrop-filter:blur(8px);
+}
+.logo-mark{width:34px;height:34px;flex:none}
+.site-head .t1{font-size:17px;font-weight:900;letter-spacing:.02em}
+.site-head .t2{font-size:12px;color:var(--muted);margin-top:1px}
+.site-head .spacer{flex:1}
+.head-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:10px;
+  border:1px solid var(--line);color:var(--muted);
+  font-size:13px;transition:.18s;
+}
+.head-btn:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+.head-btn svg{width:15px;height:15px}
+
+/* ============ home ============ */
+.hero{
+  max-width:1080px;margin:0 auto;
+  padding:64px 28px 44px;
+  display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:16px;
+}
+.hero-eyebrow::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+.hero h1{
+  font-size:clamp(30px,4.4vw,46px);line-height:1.16;font-weight:900;
+  letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);margin:16px 0 26px;font-size:15px;line-height:1.85;max-width:52ch}
+.hero-cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:12px;
+  font-size:15px;font-weight:700;transition:.18s;
+}
+.btn-gold{background:var(--gold);color:#191206;box-shadow:0 6px 22px rgba(245,196,81,.25)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,196,81,.32)}
+.btn-ghost{border:1px solid var(--line);color:var(--muted);font-weight:500}
+.btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.hero-num{
+  display:flex;align-items:flex-start;justify-content:center;gap:26px;
+  padding:26px 22px;border:1px solid var(--line);border-radius:var(--r);
+  background:rgba(20,31,53,.6);
+}
+.hero-num .item{text-align:center;min-width:64px}
+.hero-num .v{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--gold)}
+.hero-num .l{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* courses */
+.courses{max-width:1080px;margin:0 auto;padding:8px 28px 40px}
+.sec-title{font-size:22px;font-weight:900;margin-bottom:6px}
+.sec-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.course-block{margin-bottom:44px}
+.course-head{
+  display:flex;align-items:baseline;gap:14px;
+  padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:20px;
+}
+.course-tag{
+  font-family:var(--mono);font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:999px;letter-spacing:.06em;
+}
+.course-head h3{font-size:19px;font-weight:900}
+.course-head .d{font-size:12px;color:var(--muted);margin-left:auto;text-align:right}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lesson-card{
+  position:relative;text-align:left;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--panel);padding:16px 16px 14px;
+  transition:.2s;
+}
+.lesson-card:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.55);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.lesson-card .no{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
+.lesson-card h4{font-size:15px;font-weight:700;margin:6px 0 4px}
+.lesson-card .desc{font-size:13px;color:var(--muted);line-height:1.6;min-height:2.7em}
+.lesson-card .meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--dim)}
+.lesson-card .fingers{display:flex;gap:4px;margin-top:12px}
+.fchip{width:9px;height:9px;border-radius:50%}
+.card-best{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:12px;font-family:var(--mono);font-size:11px;
+  color:var(--gold);border:1px solid rgba(245,196,81,.35);
+  padding:3px 8px;border-radius:999px;background:rgba(245,196,81,.07);
+}
+.card-best::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* finger chart */
+.finger-sec{max-width:1080px;margin:0 auto;padding:8px 28px 60px}
+.chart-wrap{
+  display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--panel);padding:28px;
+}
+.chart-legend{display:flex;flex-direction:column;gap:10px}
+.legend-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.legend-row .dot{width:12px;height:12px;border-radius:4px;flex:none}
+.legend-row b{color:var(--text);font-weight:600;min-width:52px}
+.legend-row .keys{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.finger-tips{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.finger-tips .tip{
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  font-size:13px;color:var(--muted);line-height:1.7;background:var(--panel);
+}
+.finger-tips .tip b{color:var(--text);display:block;margin-bottom:4px;font-size:14px}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:22px 28px;text-align:center;
+  color:var(--dim);font-size:12px;line-height:1.8;
+}
+
+/* ============ keypad (shared) ============ */
+.keypad{
+  display:grid;gap:8px;
+  grid-template-columns:repeat(4,54px);
+  width:max-content;margin:0 auto;
+}
+.kp-key{
+  position:relative;
+  width:54px;height:54px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:16px;font-weight:700;
+  background:var(--panel2);border:1px solid var(--line);
+  color:var(--text);
+}
+.kp-key::before{
+  content:"";position:absolute;left:8px;top:8px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--dim);opacity:.55;
+}
+.kp-key.f-idx::before{background:var(--idx)}
+.kp-key.f-mid::before{background:var(--mid)}
+.kp-key.f-rng::before{background:var(--rng)}
+.kp-key.f-pky::before{background:var(--pky)}
+.kp-key.f-thb::before{background:var(--thb)}
+.kp-key.dim{color:var(--dim);font-size:12px}
+.kp-key.enter{font-size:12px}
+.kp-key.active{
+  border-color:var(--gold);
+  box-shadow:0 0 0 1px var(--gold), 0 0 20px rgba(245,196,81,.35), inset 0 0 14px rgba(245,196,81,.12);
+  transform:translateY(-2px);
+}
+.kp-key.f-idx.active{box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(76,141,255,.5)}
+.kp-key.f-mid.active{box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(70,200,114,.5)}
+.kp-key.f-rng.active{box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(229,139,46,.5)}
+.kp-key.f-pky.active{box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(176,124,240,.5)}
+.kp-key.f-thb.active{box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(63,200,216,.5)}
+.hero-keypad .kp-key{width:46px;height:46px;font-size:14px}
+.hero-keypad{gap:7px;grid-template-columns:repeat(4,46px)}
+
+/* ============ QWERTY 键盘（英文 / 中文拼音） ============ */
+.qwerty{display:flex;flex-direction:column;align-items:center;gap:7px}
+.qw-row{display:flex;gap:6px}
+.qw-row.qw-in1{margin-left:13px}
+.qw-row.qw-in2{margin-left:26px}
+.qw-key{
+  position:relative;width:38px;height:38px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:14px;font-weight:700;
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  transition:.15s;
+}
+.qw-key::before{
+  content:"";position:absolute;left:6px;top:6px;
+  width:6px;height:6px;border-radius:50%;opacity:.55;
+}
+.qw-f-idx::before{background:var(--idx)}
+.qw-f-mid::before{background:var(--mid)}
+.qw-f-rng::before{background:var(--rng)}
+.qw-f-pky::before{background:var(--pky)}
+.qw-f-thb::before{background:var(--thb)}
+.qw-key.active{
+  border-color:var(--gold);color:var(--gold);
+  box-shadow:0 0 0 1px var(--gold),0 0 18px rgba(245,196,81,.4);
+  transform:translateY(-2px);
+}
+.qw-space{width:230px;height:38px}
+.qw-space::before{left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:6px;border-radius:3px}
+.qw-space.active::before{background:var(--gold);box-shadow:0 0 10px rgba(245,196,81,.8)}
+
+/* ============ 汉字提示条（中文拼音） ============ */
+.hanzi-strip{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-bottom:14px;min-height:36px;align-items:center;
+}
+.hz{
+  font-size:21px;font-weight:700;color:var(--dim);
+  padding:2px 7px;border-radius:7px;transition:.15s;line-height:1.4;
+}
+.hz.done{color:var(--teal)}
+.hz.cur{
+  color:var(--gold);background:rgba(245,196,81,.1);
+  box-shadow:inset 0 0 0 1px rgba(245,196,81,.4);
+}
+
+/* 空格单元格 */
+.cell.space{width:15px;background:transparent;border:none;box-shadow:none;color:transparent}
+.cell.space.cur{transform:none;box-shadow:none}
+.cell.space.done{background:transparent;border:none;box-shadow:none}
+.cell.space::after{
+  content:"";width:5px;height:5px;border-radius:50%;
+  background:transparent;display:block;
+}
+.cell.space.done::after{background:var(--teal)}
+.cell.space.cur::after{background:var(--gold);box-shadow:0 0 8px rgba(245,196,81,.9)}
+
+/* 英文 / 中文模式：键盘放到文字区下方整行 */
+#view-lesson.qw-mode .lesson-main{grid-template-columns:1fr}
+#view-lesson.qw-mode .side-panel{flex-direction:row;justify-content:center;gap:22px;align-items:flex-start;flex-wrap:wrap}
+#view-lesson.qw-mode .finger-hint{max-width:230px}
+#view-lesson.qw-mode .kp-panel{flex:1;max-width:520px}
+
+/* ============ lesson view ============ */
+#view-lesson{max-width:1080px;margin:0 auto;padding:20px 28px 46px}
+.lesson-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lesson-top .crumb{font-size:13px;color:var(--muted)}
+.lesson-top .crumb b{color:var(--text);font-weight:700}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line);
+  font-size:13px;color:var(--muted);transition:.15s;
+}
+.back-btn:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.back-btn svg{width:14px;height:14px}
+.lesson-top .spacer{flex:1}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  padding:6px 14px;text-align:center;min-width:86px;
+}
+.stat .v{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--gold)}
+.stat .l{font-size:10px;color:var(--muted);letter-spacing:.08em;margin-top:1px}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px;border-radius:9px;border:1px solid var(--line);
+  font-size:12px;color:var(--muted);transition:.15s;
+}
+.tool-btn:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.tool-btn.on{color:var(--gold);border-color:rgba(245,196,81,.5);background:rgba(245,196,81,.07)}
+.tool-btn svg{width:14px;height:14px}
+
+.progress-track{
+  margin:18px 0 22px;height:6px;border-radius:99px;
+  background:var(--panel2);overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  border-radius:99px;transition:width .25s;
+}
+.lesson-main{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+.lesson-main > *{min-width:0}
+.text-panel{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--panel);padding:26px 22px;
+}
+.text-panel .hint-line{font-size:12px;color:var(--dim);margin-bottom:16px;display:flex;gap:16px;flex-wrap:wrap}
+.cells{
+  display:flex;flex-wrap:wrap;gap:8px;
+  max-height:230px;overflow:hidden;
+}
+.cell{
+  width:38px;height:44px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:20px;font-weight:700;
+  background:var(--panel2);border:1px solid var(--line);
+  border-radius:8px;color:var(--muted);
+  transition:border-color .15s, background .15s, box-shadow .15s, transform .15s;
+}
+.cell.done{background:rgba(47,179,160,.14);border-color:rgba(47,179,160,.5);color:var(--teal)}
+.cell.cur{
+  border-color:var(--gold);
+  color:var(--gold);
+  box-shadow:0 0 0 1px var(--gold), 0 0 22px rgba(245,196,81,.4);
+  transform:scale(1.08);
+}
+.cell.err{animation:errflash .3s}
+@keyframes errflash{0%{background:rgba(242,100,90,.35);border-color:var(--red)}100%{background:var(--panel2);border-color:var(--line)}}
+
+.side-panel{display:flex;flex-direction:column;gap:18px}
+.finger-hint{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--panel);padding:16px;
+  text-align:center;
+}
+.finger-hint .big{font-size:14px;color:var(--muted);margin-bottom:12px}
+.finger-hint .big b{color:var(--text)}
+.finger-hint .big .k{
+  display:inline-block;font-family:var(--mono);font-size:15px;font-weight:700;
+  padding:0 7px;border-radius:6px;background:var(--panel2);
+  border:1px solid rgba(245,196,81,.5);color:var(--gold);
+}
+.fingers-row{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.finger-chip{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:#0b1220;font-weight:900;
+  opacity:.35;transition:.2s;
+}
+.finger-chip.on{opacity:1;transform:scale(1.12);box-shadow:0 0 14px rgba(255,255,255,.25)}
+.kp-panel{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--panel);padding:20px 14px;
+}
+.kp-panel .cap{text-align:center;font-size:11px;color:var(--dim);letter-spacing:.1em;margin-bottom:14px}
+.kp-note{text-align:center;font-size:11px;color:var(--dim);margin-top:10px}
+
+.countdown{
+  position:fixed;inset:0;z-index:60;
+  background:rgba(11,18,32,.88);backdrop-filter:blur(4px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+}
+.countdown .num{font-family:var(--mono);font-size:76px;font-weight:700;color:var(--gold)}
+.countdown .lb{font-size:14px;color:var(--muted)}
+
+/* ============ result overlay ============ */
+.overlay{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(8,13,24,.78);backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.result-card{
+  width:min(520px,100%);max-height:92vh;overflow:auto;
+  background:var(--panel);border:1px solid rgba(245,196,81,.35);
+  border-radius:18px;padding:34px 36px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.result-card .rl{font-size:12px;letter-spacing:.16em;color:var(--muted);margin-bottom:8px}
+.grade{
+  width:118px;height:118px;margin:8px auto 4px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:52px;font-weight:700;
+  border:3px solid;position:relative;
+}
+.grade.gS{color:var(--gold);border-color:var(--gold);box-shadow:0 0 34px rgba(245,196,81,.35)}
+.grade.gA{color:var(--teal);border-color:var(--teal);box-shadow:0 0 34px rgba(47,179,160,.3)}
+.grade.gB{color:var(--idx);border-color:var(--idx);box-shadow:0 0 30px rgba(76,141,255,.3)}
+.grade.gC{color:var(--amber);border-color:var(--amber);box-shadow:0 0 28px rgba(229,139,46,.3)}
+.grade.gD{color:var(--dim);border-color:var(--dim)}
+.record-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--gold);background:rgba(245,196,81,.1);
+  border:1px solid rgba(245,196,81,.4);border-radius:999px;padding:4px 12px;margin:6px 0 18px;
+}
+.record-badge svg{width:13px;height:13px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.rg{
+  background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+  padding:12px 8px;
+}
+.rg .v{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--text)}
+.rg .l{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.06em}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ============ toast ============ */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:10px 18px;border-radius:10px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:80;
+  box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ============ responsive ============ */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:44px}
+  .hero-keypad{display:none}
+  .lesson-main{grid-template-columns:1fr}
+  .side-panel{order:2}
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+  .chart-wrap{grid-template-columns:1fr}
+  .finger-tips{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .site-head{padding:14px 16px}
+  .head-btn{min-height:44px;padding:10px 12px}
+  .head-btn .lb{display:none}
+  .hero{padding:36px 18px 30px}
+  .courses,.finger-sec{padding-left:18px;padding-right:18px}
+  #view-lesson{padding:16px 14px 40px}
+  .card-grid{grid-template-columns:1fr}
+  .stat{min-width:72px;padding:5px 10px}
+  .cells{max-height:200px}
+  .cell{width:32px;height:38px;font-size:17px}
+  .lesson-main{gap:18px}
+  .keypad{grid-template-columns:repeat(4,46px);gap:6px}
+  .kp-key{width:46px;height:46px;font-size:15px}
+  .result-grid{grid-template-columns:repeat(2,1fr)}
+  /* 英文 / 中文：移动端键盘缩小并纵向排列 */
+  .qw-key{width:30px;height:32px;font-size:12px;border-radius:7px}
+  .qw-key::before{width:5px;height:5px;left:5px;top:5px}
+  .qw-space{width:150px;height:32px}
+  .qw-row{gap:4px}
+  #view-lesson.qw-mode .side-panel{flex-direction:column;align-items:center}
+  #view-lesson.qw-mode .kp-panel{width:100%;max-width:100%;flex:none}
+  #view-lesson.qw-mode .finger-hint{width:100%;max-width:100%}
+}
+
+/* ============ 章节星图（首页） ============ */
+.star-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.star-head .sec-title{margin-bottom:0}
+.star-head .sec-sub{margin-bottom:0;margin-top:6px}
+.star-prog{margin-left:auto;text-align:right}
+.star-prog .v{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--gold);line-height:1.1}
+.star-prog .l{font-size:11px;color:var(--dim);letter-spacing:.1em;margin-top:2px}
+.chap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.chap-card{
+  --cc:#4c8dff;
+  position:relative;text-align:left;overflow:hidden;display:flex;flex-direction:column;
+  border:1px solid var(--line);border-radius:16px;background:var(--panel);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.chap-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.26);box-shadow:0 16px 34px rgba(0,0,0,.42)}
+.chap-cover{position:relative;height:108px;padding:14px 18px;overflow:hidden}
+.chap-cover::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(115deg,#000,transparent 72%);
+  mask-image:linear-gradient(115deg,#000,transparent 72%);
+}
+.chap-no{position:relative;font-family:var(--mono);font-size:44px;font-weight:700;line-height:.95;color:rgba(255,255,255,.2);letter-spacing:-.02em}
+.chap-glyph{
+  position:absolute;right:14px;bottom:-16px;width:80px;height:80px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(8,13,24,.38);
+  transform:rotate(-12deg);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:21px;font-weight:700;color:rgba(255,255,255,.55);
+  box-shadow:0 12px 26px rgba(0,0,0,.3);
+}
+.chap-body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.chap-top{display:flex;align-items:center;gap:8px}
+.chap-kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--cc);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:5px}
+.chap-explore{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.chap-card h4{font-size:17px;font-weight:900;letter-spacing:.01em}
+.chap-card p{font-size:12.5px;color:var(--muted);line-height:1.65;min-height:3.3em}
+.chap-bar{height:5px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.chap-bar i{display:block;height:100%;border-radius:99px;background:var(--cc);transition:width .35s}
+.chap-foot{display:flex;align-items:center;font-size:11px;color:var(--dim);font-family:var(--mono);letter-spacing:.04em}
+.chap-foot .stars{margin-left:auto;font-family:var(--sans);font-size:12px;letter-spacing:2px;color:var(--gold)}
+.stars .off{color:rgba(255,255,255,.16)}
+
+/* ============ 章节详情 ============ */
+#view-chapter,#view-me{max-width:1080px;margin:0 auto;padding:20px 28px 56px}
+.crumb-line{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--dim);margin:6px 0 14px;flex-wrap:wrap}
+.chap-banner{
+  --cc:#4c8dff;
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;
+  padding:28px 30px 26px;
+}
+.chap-banner::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(120% 90% at 90% 0%,#000,transparent 70%);
+  mask-image:radial-gradient(120% 90% at 90% 0%,#000,transparent 70%);
+}
+.chap-banner > *{position:relative}
+.chap-banner .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--cc)}
+.chap-banner h1{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:8px 0 10px}
+.chap-banner p{color:rgba(232,238,248,.72);font-size:13.5px;line-height:1.85;max-width:64ch}
+.chap-kpis{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px}
+.chap-kpis .k .v{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--text)}
+.chap-kpis .k .l{font-size:11px;color:var(--dim);letter-spacing:.06em;margin-top:2px}
+.chap-banner .go{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.level-list{margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.level-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);transition:background .16s;color:inherit;font:inherit}
+.level-row:last-child{border-bottom:none}
+.level-row:hover{background:rgba(255,255,255,.035)}
+.level-row.locked{opacity:.62}
+.level-row.locked:hover{background:rgba(255,255,255,.015)}
+.level-no{font-family:var(--mono);font-size:13px;color:var(--dim);width:26px;flex:none}
+.level-main{flex:1;min-width:0}
+.level-main h4{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.level-main .d{font-size:12px;color:var(--muted);margin-top:3px}
+.level-best{font-family:var(--mono);font-size:11.5px;color:var(--gold);text-align:right;white-space:nowrap;flex:none}
+.level-best.empty{color:var(--dim)}
+.level-stars{width:56px;text-align:right;font-size:12px;letter-spacing:2px;color:var(--gold);flex:none}
+.level-flag{font-size:10.5px;padding:2px 6px;border-radius:4px;font-family:var(--mono);font-weight:400}
+.flag-done{color:var(--gold);background:rgba(245,196,81,.1)}
+.flag-lock{color:var(--dim);background:rgba(255,255,255,.06)}
+.chap-tools{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--dim);flex-wrap:wrap}
+
+/* ============ 我的成绩 ============ */
+.me-head h1{font-size:clamp(24px,3.2vw,32px);font-weight:900}
+.me-head p{color:var(--muted);font-size:13px;margin-top:6px}
+.me-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.me-kpi{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px}
+.me-kpi .v{font-family:var(--mono);font-size:25px;font-weight:700;color:var(--gold)}
+.me-kpi .l{font-size:11.5px;color:var(--muted);margin-top:4px}
+.me-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.me-block{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 20px}
+.me-block h3{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.me-block h3 span{font-size:11px;color:var(--dim);font-weight:400;font-family:var(--mono);margin-left:auto}
+.me-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12.5px}
+.me-row:last-child{border-bottom:none}
+.me-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-row .num{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.me-row .g{font-family:var(--mono);font-weight:700;width:16px;text-align:center;flex:none}
+.me-row .bar{width:82px;height:4px;border-radius:99px;background:var(--panel2);overflow:hidden;flex:none}
+.me-row .bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.me-empty{font-size:12px;color:var(--dim);padding:10px 0}
+
+/* 结果卡星级 */
+.result-stars{font-size:22px;letter-spacing:6px;color:var(--gold);margin:2px 0 8px}
+.result-stars .off{color:rgba(255,255,255,.14)}
+.unlock-note{font-size:12px;color:var(--teal);margin-bottom:14px}
+
+
+/* ============ 考核 / 授权 / 数据看板 ============ */
+#view-exam{padding:26px 28px 60px;max-width:1180px;margin:0 auto}
+.exam-head h1{font-size:24px;margin:0 0 6px}
+.exam-head p{margin:0;color:var(--dim);font-size:13px;line-height:1.75}
+.exam-types{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.exam-card{position:relative;text-align:left;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);cursor:pointer;transition:.18s}
+.exam-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18)}
+.exam-card.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(245,196,81,.35),0 10px 26px rgba(0,0,0,.35)}
+.exam-card .ec-bar{width:26px;height:3px;border-radius:2px;background:var(--cc);margin-bottom:10px}
+.exam-card h4{margin:0 0 4px;font-size:14px}
+.exam-card p{margin:0;font-size:11.5px;color:var(--dim);line-height:1.5}
+.exam-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.exam-cfg{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.exam-cfg .lbl{font-size:12px;color:var(--dim);margin-right:2px}
+.dur-btn{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer}
+.dur-btn.on{background:rgba(245,196,81,.14);border-color:var(--gold);color:var(--gold)}
+.dur-btn.locked{opacity:.55}
+.dur-btn .tag{font-size:9.5px;color:var(--gold);margin-left:4px;letter-spacing:.5px}
+#exam-status{font-size:12px;color:var(--teal);margin-top:12px}
+.exam-note{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.7}
+.exam-list-block{margin-top:16px}
+.exam-band{max-width:1180px;margin:0 auto 22px;padding:0 28px}
+.exam-band .inner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(245,196,81,.12),rgba(76,141,255,.08) 60%,transparent);border:1px solid rgba(245,196,81,.18);border-radius:16px;padding:18px 22px}
+.exam-band b{font-size:14px}
+.exam-band span{font-size:12px;color:var(--dim);flex:1;min-width:200px;line-height:1.7}
+.board{display:flex;gap:5px;align-items:flex-end;height:92px;margin:8px 0 8px}
+.board .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.board .col i{display:block;width:100%;background:linear-gradient(180deg,var(--teal),rgba(47,179,160,.22));border-radius:4px 4px 2px 2px;min-height:3px}
+.board .col span{font-size:9px;color:var(--dim)}
+.board-note{font-size:11.5px;color:var(--dim)}
+.prof-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.prof-row input,#lic-input{background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 12px;font-size:13px;min-width:150px;font-family:inherit}
+.prof-acts{display:flex;gap:8px;flex-wrap:wrap}
+.lic-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.lic-note{font-size:11.5px;color:var(--dim);line-height:1.75}
+.link-btn{background:none;border:none;color:var(--gold);font-size:11.5px;cursor:pointer;padding:0 2px;text-decoration:underline}
+.kw{color:var(--gold);font-family:var(--mono)}
+#s-time.danger{color:var(--red)}
+#view-exam .crumb-line{margin-bottom:14px}
+@media (max-width:900px){
+  .exam-types{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  #view-exam{padding:14px 16px 44px}
+  .exam-band{padding:0 16px}
+}
+@media (max-width:900px){
+  .chap-grid{grid-template-columns:repeat(2,1fr)}
+  .me-kpis{grid-template-columns:repeat(2,1fr)}
+  .me-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #view-chapter,#view-me{padding:14px 16px 44px}
+  .chap-grid{grid-template-columns:1fr}
+  .chap-cover{height:96px}
+  .chap-banner{padding:22px 18px}
+  .chap-kpis{gap:18px}
+  .chap-kpis .k .v{font-size:19px}
+  .level-row{gap:10px;padding:13px 14px}
+  .level-stars{width:46px;font-size:11px}
+  .level-best{font-size:10.5px}
+  .me-kpis{gap:10px}
+  .me-kpi{padding:13px 14px}
+  .me-kpi .v{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="13" fill="#141f35"/>
+    <rect x="7" y="7" width="50" height="50" rx="9" fill="none" stroke="#f5c451" stroke-width="3"/>
+    <rect x="14" y="14" width="14" height="14" rx="3" fill="#4c8dff"/>
+    <rect x="32" y="14" width="14" height="14" rx="3" fill="#46c872"/>
+    <rect x="14" y="32" width="14" height="14" rx="3" fill="#4c8dff"/>
+    <rect x="32" y="32" width="14" height="14" rx="3" fill="#e58b2e"/>
+  </svg>
+  <div>
+    <div class="t1">打字训练营</div>
+    <div class="t2">数字小键盘 · 英文 · 中文拼音 · 代码</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="head-btn" id="btn-exam" title="限时考核与成绩单">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+    <span class="lb">考核</span>
+  </button>
+  <button class="head-btn" id="btn-me" title="查看我的成绩与章节进度">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span class="lb">我的成绩</span>
+  </button>
+  <button class="head-btn" id="btn-home" title="返回章节星图">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    <span class="lb">课程首页</span>
+  </button>
+</header>
+
+<!-- ==================== 视图：首页 ==================== -->
+<main id="view-home" class="hidden">
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">Typing Trainer · Numpad / English / Pinyin</div>
+      <h1>练就<em>专业速录</em>手</h1>
+      <p>六大章节、四十三道关卡：金融财务场景的小键盘数字速录，英文盲打与词句连打，中文拼音字词句进阶，再到代码符号与标签语句。每关三星评级、逐关解锁，成绩与进度全部保存在本机浏览器。</p>
+      <div class="hero-cta-row">
+        <button class="btn btn-gold" id="hero-cta">
+          开始练习
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </button>
+        <button class="btn btn-ghost" id="hero-finger">查看指法图</button>
+      </div>
+    </div>
+    <div class="hero-keypad" id="hero-keypad" aria-hidden="true"></div>
+  </section>
+
+  <section class="courses" id="courses">
+    <div class="star-head">
+      <div>
+        <div class="sec-title">章节星图</div>
+        <div class="sec-sub" id="star-sub">6 个章节 · 完成前一关解锁下一关 · 三颗星为满星</div>
+      </div>
+      <div class="star-prog"><div class="v" id="star-prog">0/30</div><div class="l">已探索</div></div>
+    </div>
+    <div class="chap-grid" id="chap-grid"></div>
+  </section>
+
+  <section class="exam-band">
+    <div class="inner">
+      <b>限时考核 · 出成绩单</b>
+      <span>60 秒起考，题型可选数字小键盘 / 英文 / 中文拼音 / 代码；交卷即出速度、正确率与评级，可导出成绩单交给老师或主管。</span>
+      <button class="btn btn-ghost" id="band-exam">进入考核</button>
+    </div>
+  </section>
+
+  <section class="finger-sec" id="finger">
+    <div class="sec-title">小键盘标准指法</div>
+    <div class="sec-sub">右手常驻基准键位 4 · 5 · 6，击键后手指回到基准位，眼睛不看键盘</div>
+    <div class="chart-wrap">
+      <div id="chart-keypad"></div>
+      <div class="chart-legend" id="chart-legend"></div>
+    </div>
+    <div class="finger-tips">
+      <div class="tip"><b>小键盘基准键位</b>食指 4 · 中指 5 · 无名指 6，拇指轻搭 0，形成右手锚点。</div>
+      <div class="tip"><b>击键归位</b>每次击键后手指迅速回到基准位，靠肌肉记忆定位，不靠眼看。</div>
+      <div class="tip"><b>小指分工</b>右侧 + · - · / · Enter 由小指负责，减少手腕平移。</div>
+      <div class="tip"><b>英文基准键位</b>左手 ASDF、右手 JKL；食指常驻 F / J（键上有小横杠可定位）。</div>
+    </div>
+  </section>
+
+  <footer>
+    打字训练营 —— 6 个章节 · 43 道关卡 · 数字小键盘 / 英文 / 中文拼音 / 代码，成绩仅保存在本机浏览器<br>
+    章节星图与关卡探索结构参考 Type.fun
+  </footer>
+</main>
+
+<!-- ==================== 视图：章节详情 ==================== -->
+<main id="view-chapter" class="hidden">
+  <div class="crumb-line">
+    <button class="back-btn" id="chap-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      章节星图
+    </button>
+    <span id="chap-crumb">章节</span>
+  </div>
+  <div class="chap-banner" id="chap-banner"></div>
+  <div class="level-list" id="level-list"></div>
+  <div class="chap-tools">
+    <button class="tool-btn" id="btn-free">跳关模式</button>
+    <span>开启后不按顺序，可任选关卡；关闭则完成前一关才解锁下一关</span>
+  </div>
+</main>
+
+<!-- ==================== 视图：我的成绩 ==================== -->
+<main id="view-me" class="hidden">
+  <div class="crumb-line">
+    <button class="back-btn" id="me-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      章节星图
+    </button>
+    <span>我的成绩</span>
+  </div>
+  <div class="me-head">
+    <h1>我的成绩</h1>
+    <p>练习记录只保存在本机浏览器，换设备或清理缓存会重新开始。</p>
+  </div>
+  <div class="me-kpis" id="me-kpis"></div>
+  <div class="me-grid">
+    <div class="me-block"><h3>章节进度<span id="me-prog-sum">0/30</span></h3><div id="me-chapters"></div></div>
+    <div class="me-block"><h3>最近练习<span id="me-recent-sum">0 条</span></h3><div id="me-recent"></div></div>
+  </div>
+  <div class="me-block" style="margin-top:14px"><h3>各章最佳<span>按章节统计</span></h3><div id="me-best"></div></div>
+
+  <div class="me-grid" style="margin-top:14px">
+    <div class="me-block"><h3>练习看板<span>近 14 天</span></h3><div id="me-board"></div></div>
+    <div class="me-block"><h3>薄弱键位<span>按错误次数</span></h3><div id="me-weak"></div></div>
+  </div>
+
+  <div class="me-block" style="margin-top:14px"><h3>档案与数据<span>保存在本机</span></h3>
+    <div class="prof-row">
+      <input id="prof-name" placeholder="姓名 / 昵称" maxlength="16">
+      <input id="prof-class" placeholder="班级 / 机构代码" maxlength="24">
+      <button class="tool-btn" id="prof-save">保存档案</button>
+    </div>
+    <div class="prof-acts">
+      <button class="tool-btn" id="btn-csv">导出成绩 CSV</button>
+      <button class="tool-btn" id="btn-backup">备份全部数据</button>
+      <button class="tool-btn" id="btn-restore">恢复备份</button>
+      <input type="file" id="file-restore" accept="application/json,.json" hidden>
+    </div>
+  </div>
+
+  <div class="me-block" style="margin-top:14px"><h3>授权中心<span id="lic-state">免费版</span></h3>
+    <div class="lic-row">
+      <input id="lic-input" placeholder="输入授权码，如 NT-PRO-XXXX-XXXX">
+      <button class="btn btn-gold" id="lic-apply" style="padding:9px 18px;font-size:13px">激活</button>
+    </div>
+    <div class="lic-note" id="lic-note"></div>
+  </div>
+</main>
+
+<!-- ==================== 视图：限时考核 ==================== -->
+<main id="view-exam" class="hidden">
+  <div class="crumb-line">
+    <button class="back-btn" id="exam-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      章节星图
+    </button>
+    <span>限时考核</span>
+  </div>
+  <div class="exam-head">
+    <h1>限时考核</h1>
+    <p>选定题型与时长，倒计时结束后自动交卷，输出速度、正确率、评级与错误数。考核中不可撤销、不可重打，成绩单可导出 CSV 交给老师或主管汇总。</p>
+  </div>
+  <div class="exam-types" id="exam-types"></div>
+  <div class="exam-panel">
+    <div class="exam-cfg">
+      <span class="lbl">时长</span>
+      <div id="exam-durs" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div class="exam-cfg" style="margin-top:14px">
+      <span class="lbl">班级 / 机构</span>
+      <input id="exam-class" placeholder="选填，写入成绩单" maxlength="24" style="background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 12px;font-size:13px;min-width:180px;font-family:inherit">
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-gold" id="exam-start">开始考核</button></div>
+    <div id="exam-status">免费版：每日 1 次 60 秒考核</div>
+    <div class="exam-note">考核模式：按 Backspace 不生效，F1 不可重打，时间到自动结算。</div>
+  </div>
+  <div class="me-block exam-list-block"><h3>最近成绩单<span>本机记录</span></h3><div id="exam-hist"></div></div>
+</main>
+
+<!-- ==================== 视图：练习 ==================== -->
+<main id="view-lesson" class="hidden">
+  <div class="lesson-top">
+    <button class="back-btn" id="lesson-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      返回
+    </button>
+    <div class="crumb"><b id="l-course">课程</b> · <span id="l-name">课名</span></div>
+    <div class="spacer"></div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="s-kpm">0</div><div class="l" id="s-unit">键/分</div></div>
+      <div class="stat"><div class="v" id="s-acc">—</div><div class="l">正确率</div></div>
+      <div class="stat"><div class="v" id="s-time">0:00</div><div class="l">用时</div></div>
+      <div class="stat"><div class="v" id="s-streak">0</div><div class="l">连击</div></div>
+    </div>
+    <button class="tool-btn" id="btn-blind" title="隐藏指法提示，强制盲打">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      盲打
+    </button>
+    <button class="tool-btn" id="btn-sound" title="开关按键音效">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+      音效
+    </button>
+    <button class="tool-btn" id="btn-speak" title="朗读剩余内容">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><circle cx="17" cy="12" r="3"/><path d="M20 9.5a6 6 0 0 1 0 5"/></svg>
+      朗读
+    </button>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <div class="lesson-main">
+    <div class="text-panel">
+      <div class="hint-line">
+        <span id="hint-main">眼睛不看键盘，保持正确坐姿</span>
+        <span id="hint-keys">大写加 Shift · F1 重打 · Backspace 撤销 · Esc 返回</span>
+      </div>
+      <div class="hanzi-strip" id="hanzi-strip" style="display:none"></div>
+      <div class="cells" id="cells"></div>
+    </div>
+    <div class="side-panel">
+      <div class="finger-hint" id="finger-hint">
+        <div class="big">用 <b id="fh-finger">食指</b> 按 <span class="k" id="fh-key">7</span></div>
+        <div class="fingers-row" id="fingers-row"></div>
+      </div>
+      <div class="kp-panel">
+        <div class="cap" id="kp-cap">NUM 小键盘</div>
+        <div id="lesson-keypad"></div>
+        <div class="kp-note" id="kp-note">没有小键盘？主键盘数字行同样有效</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 结果浮层 -->
+<div class="overlay hidden" id="result-overlay">
+  <div class="result-card">
+    <div class="rl" id="r-title">本课完成</div>
+    <div class="grade" id="r-grade">S</div>
+    <div class="result-stars" id="r-stars">★★★</div>
+    <div class="unlock-note hidden" id="r-unlock">下一关已解锁</div>
+    <div class="record-badge hidden" id="r-record">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7L12 2z"/></svg>
+      新纪录！
+    </div>
+    <div class="result-grid">
+      <div class="rg"><div class="v" id="r-kpm">0</div><div class="l" id="r-unit">速度 键/分</div></div>
+      <div class="rg"><div class="v" id="r-acc">0%</div><div class="l">正确率</div></div>
+      <div class="rg"><div class="v" id="r-time">0:00</div><div class="l">用时</div></div>
+      <div class="rg"><div class="v" id="r-err">0</div><div class="l">错误</div></div>
+      <div class="rg"><div class="v" id="r-streak">0</div><div class="l">最长连击</div></div>
+      <div class="rg"><div class="v" id="r-total">0</div><div class="l">总键数</div></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn btn-gold" id="r-retry">再练一次</button>
+      <button class="btn btn-ghost" id="r-next">下一课</button>
+      <button class="btn btn-ghost hidden" id="r-export">导出成绩单</button>
+      <button class="btn btn-ghost" id="r-home">返回章节</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ============ 基础工具 ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = pool => pool[rnd(0, pool.length - 1)];
+const pad2 = n => String(n).padStart(2, '0');
+const fmtTime = s => {
+  s = Math.max(0, Math.floor(s));
+  return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+};
+
+/* ============ 指法映射 ============ */
+const FINGERS = {
+  '1':'idx','4':'idx','7':'idx',
+  '2':'mid','5':'mid','8':'mid',
+  '3':'rng','6':'rng','9':'rng','.':'rng',
+  '0':'thb',
+  '+':'pky','-':'pky','/':'pky','*':'pky','Enter':'pky'
+};
+const FINGER_NAME = { idx:'食指', mid:'中指', rng:'无名指', pky:'小指', thb:'拇指' };
+const FINGER_COLOR = { idx:'#4c8dff', mid:'#46c872', rng:'#e58b2e', pky:'#b07cf0', thb:'#3fc8d8' };
+const FINGER_ORDER = [
+  { id:'thb', name:'拇指', keys:'0' },
+  { id:'idx', name:'食指', keys:'1 · 4 · 7' },
+  { id:'mid', name:'中指', keys:'2 · 5 · 8' },
+  { id:'rng', name:'无名指', keys:'3 · 6 · 9 · .' },
+  { id:'pky', name:'小指', keys:'+ · - · / · Enter' }
+];
+const CHARSET = '0123456789.+-/*';
+FINGERS['*'] = 'pky';
+const CHARSET_ENG = "abcdefghijklmnopqrstuvwxyz0123456789 .,'?!";
+const CHARSET_ZH = 'abcdefghijklmnopqrstuvwxyz ';
+const CHARSET_CODE = "abcdefghijklmnopqrstuvwxyz0123456789 ()[]{}:.,=_+-*/#\"'<>;";
+
+/* ---- QWERTY 指法（英文 / 中文拼音） ---- */
+const QW_FINGERS = {
+  q:'lpk', w:'lrg', e:'lmd', r:'lix', t:'lix', y:'rix', u:'rix', i:'rmd', o:'rng', p:'rpk',
+  a:'lpk', s:'lrg', d:'lmd', f:'lix', g:'lix', h:'rix', j:'rix', k:'rmd', l:'rng',
+  z:'lpk', x:'lrg', c:'lmd', v:'lix', b:'lix', n:'rix', m:'rix', ' ':'thb'
+};
+const QW_FINGER_NAME = {
+  lpk:'左小指', lrg:'左无名指', lmd:'左中指', lix:'左手食指',
+  rix:'右手食指', rmd:'右中指', rng:'右无名指', rpk:'右小指', thb:'拇指'
+};
+const QW_TYPE = { lpk:'pky', lrg:'rng', lmd:'mid', lix:'idx', rix:'idx', rmd:'mid', rng:'rng', rpk:'pky', thb:'thb' };
+/* 代码关卡需要数字行与符号键 */
+Object.assign(QW_FINGERS, {
+  '1':'lpk','2':'lrg','3':'lmd','4':'lix','5':'lix','6':'rix','7':'rix','8':'rmd','9':'rng','0':'rpk',
+  '-':'rpk','=':'rpk','[':'rpk',']':'rpk',';':'rpk',"'":'rpk',',':'rmd','.':'rng','/':'rpk'
+});
+/* Shift 符号 → 实体键 */
+const SHIFT_MAP = {
+  '!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','(':'9',')':'0',
+  '_':'-','+':'=','{':'[','}':']',':':';','"':"'",'<':',','>':'.','?':'/'
+};
+function baseKey(ch) { return SHIFT_MAP[ch] || ch; }
+
+/* ============ 虚拟小键盘 ============ */
+const KP_KEYS = [
+  { k:'Num', r:1, c:1, dim:true },
+  { k:'/',  r:1, c:2 }, { k:'*', r:1, c:3 }, { k:'-', r:1, c:4 },
+  { k:'7',  r:2, c:1 }, { k:'8', r:2, c:2 }, { k:'9', r:2, c:3 }, { k:'+', r:2, c:4 },
+  { k:'4',  r:3, c:1 }, { k:'5', r:3, c:2 }, { k:'6', r:3, c:3 },
+  { k:'1',  r:4, c:1 }, { k:'2', r:4, c:2 }, { k:'3', r:4, c:3 },
+  { k:'0',  r:5, c:1, cs:2 }, { k:'.', r:5, c:3 },
+  { k:'Enter', r:3, c:4, rs:3, enter:true }
+];
+function keypadHTML(activeChar, sizeClass) {
+  let html = '<div class="keypad' + (sizeClass ? ' ' + sizeClass : '') + '">';
+  KP_KEYS.forEach(kp => {
+    const f = FINGERS[kp.k] || '';
+    let cls = 'kp-key' + (f ? ' f-' + f : '') + (kp.dim ? ' dim' : '') + (kp.enter ? ' enter' : '');
+    if (activeChar !== null && kp.k === activeChar) cls += ' active';
+    let st = 'grid-row:' + kp.r + ';grid-column:' + kp.c;
+    if (kp.cs) st += ';grid-column-end:span ' + kp.cs;
+    if (kp.rs) st += ';grid-row-end:span ' + kp.rs;
+    html += '<div class="' + cls + '" style="' + st + '">' + kp.k + '</div>';
+  });
+  return html + '</div>';
+}
+function chartLegendHTML() {
+  return FINGER_ORDER.map(f =>
+    '<div class="legend-row"><span class="dot" style="background:' + FINGER_COLOR[f.id] + '"></span>' +
+    '<b>' + f.name + '</b><span class="keys">' + f.keys + '</span></div>'
+  ).join('');
+}
+function qwertyHTML(activeChar, withDigits) {
+  const rows = [
+    ['q','w','e','r','t','y','u','i','o','p'],
+    ['a','s','d','f','g','h','j','k','l'],
+    ['z','x','c','v','b','n','m']
+  ];
+  if (withDigits) rows.unshift(['1','2','3','4','5','6','7','8','9','0']);
+  const act = activeChar ? baseKey(activeChar.toLowerCase()) : null;
+  let html = '<div class="qwerty">';
+  rows.forEach(row => {
+    const off = row[0] === 'a' ? ' qw-in1' : row[0] === 'z' ? ' qw-in2' : '';
+    html += '<div class="qw-row' + off + '">';
+    row.forEach(k => {
+      const f = QW_FINGERS[k] || '';
+      html += '<div class="qw-key' + (f ? ' qw-f-' + QW_TYPE[f] : '') + (act === k ? ' active' : '') + '">' + k + '</div>';
+    });
+    html += '</div>';
+  });
+  html += '<div class="qw-row"><div class="qw-key qw-space' + (act === ' ' ? ' active' : '') + '"></div></div>';
+  return html + '</div>';
+}
+
+/* ============ 音效（Web Audio） ============ */
+const AudioFX = (() => {
+  let ctx = null, on = true;
+  function ensure() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+  function beep(freq, dur, type, vol) {
+    if (!on) return;
+    ensure();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur);
+  }
+  return {
+    key() { beep(880, 0.05, 'triangle', 0.055); },
+    err() { beep(170, 0.16, 'sawtooth', 0.05); },
+    finish() { [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, 0.2, 'triangle', 0.09), i * 130)); },
+    set(v) { on = v; },
+    get() { return on; }
+  };
+})();
+
+/* ============ 朗读 ============ */
+let speaking = false;
+function speakText(t, lang) {
+  if (!('speechSynthesis' in window)) return false;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = lang === 'eng' ? 'en-US' : 'zh-CN';
+  u.rate = 0.85; u.volume = 1;
+  u.onend = u.onerror = () => { speaking = false; syncSpeakBtn(); };
+  speaking = true; syncSpeakBtn();
+  window.speechSynthesis.speak(u);
+  return true;
+}
+function stopSpeak() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  speaking = false; syncSpeakBtn();
+}
+function syncSpeakBtn() {
+  const b = $('#btn-speak');
+  if (b) b.classList.toggle('on', speaking);
+}
+
+/* ============ 成绩存储（localStorage） ============ */
+const Store = {
+  load() { try { return JSON.parse(localStorage.getItem('numtyper.records') || '{}'); } catch (e) { return {}; } },
+  get(id) { return this.load()[id] || null; },
+  save(rec) { const d = this.load(); d[rec.id] = rec; localStorage.setItem('numtyper.records', JSON.stringify(d)); }
+};
+const History = {
+  load() { try { return JSON.parse(localStorage.getItem('numtyper.history') || '[]'); } catch (e) { return []; } },
+  push(rec) { const a = this.load(); a.unshift(rec); localStorage.setItem('numtyper.history', JSON.stringify(a.slice(0, 40))); },
+  days() {
+    const set = new Set();
+    this.load().forEach(function (r) { if (r.ts) set.add(new Date(r.ts).toDateString()); });
+    const recs = Store.load();
+    Object.keys(recs).forEach(function (k) { if (recs[k].ts) set.add(new Date(recs[k].ts).toDateString()); });
+    return set.size;
+  }
+};
+
+/* ============ 学员档案（本机） ============ */
+const Profile = {
+  get() { try { return JSON.parse(localStorage.getItem('numtyper.profile') || '{}'); } catch (e) { return {}; } },
+  set(p) { localStorage.setItem('numtyper.profile', JSON.stringify(p)); },
+  name() { return String(this.get().name || '').trim(); },
+  cls() { return String(this.get().cls || '').trim(); }
+};
+
+/* ============ 离线授权码 ============ */
+function licSum(seg) {
+  let h = 7;
+  const src = 'NT' + seg + '2026';
+  for (let i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) % 10000;
+  return ('0000' + h).slice(-4);
+}
+const License = {
+  get() { try { return JSON.parse(localStorage.getItem('numtyper.license') || 'null'); } catch (e) { return null; } },
+  set(v) { localStorage.setItem('numtyper.license', JSON.stringify(v)); },
+  clear() { localStorage.removeItem('numtyper.license'); },
+  valid() { const l = this.get(); return !!(l && l.exp > Date.now()); },
+  plan() { return this.valid() ? this.get().plan : 'free'; },
+  isPro() { return this.valid(); },
+  apply(raw) {
+    const code = String(raw || '').trim().toUpperCase();
+    if (!code) return { ok: false, msg: '请输入授权码' };
+    if (code === 'NT-PRO-DEMO-2026') {
+      this.set({ code: code, plan: 'pro', exp: Date.now() + 7 * 864e5, seats: 1 });
+      return { ok: true, msg: '试用授权已激活，7 天内可体验全部功能' };
+    }
+    const m = code.match(/^NT-(PRO|ORG)-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
+    if (!m || licSum(m[1] + m[2]) !== m[3]) return { ok: false, msg: '授权码无效，请核对后重试' };
+    const term = { M: 30, Q: 90, Y: 365 }[m[2][0]] || 365;
+    const label = m[2][0] === 'M' ? '月付' : m[2][0] === 'Q' ? '季付' : '年付';
+    this.set({ code: code, plan: m[1].toLowerCase(), exp: Date.now() + term * 864e5, seats: m[1] === 'ORG' ? 50 : 1, term: label });
+    return { ok: true, msg: '授权已激活：' + label + '，有效期 ' + term + ' 天' };
+  }
+};
+
+/* ============ 错键统计 ============ */
+const ErrKeys = {
+  load() { try { return JSON.parse(localStorage.getItem('numtyper.errkeys') || '{}'); } catch (e) { return {}; } },
+  add(ch) {
+    if (!ch || ch === ' ') return;
+    const d = this.load();
+    d[ch] = (d[ch] || 0) + 1;
+    localStorage.setItem('numtyper.errkeys', JSON.stringify(d));
+  }
+};
+
+/* ============ 考核记录与配额 ============ */
+const Exams = {
+  load() { try { return JSON.parse(localStorage.getItem('numtyper.exams') || '[]'); } catch (e) { return []; } },
+  push(r) { const a = this.load(); a.unshift(r); localStorage.setItem('numtyper.exams', JSON.stringify(a.slice(0, 20))); }
+};
+const ExamQuota = {
+  today() { return new Date().toDateString(); },
+  used() {
+    try { const q = JSON.parse(localStorage.getItem('numtyper.examquota') || '{}'); return q.d === this.today() ? (q.n || 0) : 0; } catch (e) { return 0; }
+  },
+  add() { localStorage.setItem('numtyper.examquota', JSON.stringify({ d: this.today(), n: this.used() + 1 })); }
+};
+const EXAM_TYPES = [
+  { id: 'num', name: '数字小键盘', desc: '金额与数字连打', lang: 'num', color: '#4c8dff' },
+  { id: 'eng', name: '英文盲打', desc: '单词与句子混排', lang: 'eng', color: '#3fc8d8' },
+  { id: 'zh', name: '中文拼音', desc: '汉字拼音连打', lang: 'zh', color: '#f5c451' },
+  { id: 'code', name: '代码符号', desc: '括号与语句片段', lang: 'code', color: '#b07cf0' }
+];
+let examType = 'num';
+let examDur = 60;
+
+/* ============ 英文 / 中文词库 ============ */
+const ENG_WORDS = ['the','be','to','of','and','a','in','that','have','it','for','not','on','with','he','as','you','do','at','this','but','his','by','from','they','we','say','her','she','or','an','will','my','one','all','would','there','their','what','so','up','out','if','about','who','get','which','go','me','when','make','can','like','time','no','just','him','know','take','people','into','year','your','good','some','could','them','see','other','than','then','now','look','only','come','its','over','think','also','back','after','use','two','how','our','work','first','well','way','even','new','want','because','any','these','give','day','most','us'];
+const ENG_PHRASES = ['good morning','thank you','how are you','see you later','have a nice day','no problem','come on','take care','all right','by the way','in the morning','for example','of course','right now','next time','long time no see','what about you','keep in touch','look forward to','as soon as possible','once upon a time','on the other hand','so far so good','practice every day'];
+const ENG_SENTENCES = ['Practice makes perfect.','Time is money.','Every day is a new beginning.','Keep calm and carry on.','The early bird catches the worm.','Actions speak louder than words.','Where there is a will, there is a way.','A journey of a thousand miles begins with a single step.','Better late than never.','All that glitters is not gold.','The best time to plant a tree was twenty years ago.','Nothing is impossible to a willing heart.','Knowledge is power.','Speed comes from accuracy, not from force.','Good habits are built one keystroke at a time.','Focus on every single keystroke.'];
+const ENG_PASSAGE = 'Typing is a skill that improves with daily practice. Keep your eyes on the screen, place your fingers on the home row, and let your muscle memory grow. Speed follows accuracy, so focus on every single keystroke and stay patient with yourself.';
+
+const ZH_CHARS = [['你','ni'],['我','wo'],['好','hao'],['是','shi'],['的','de'],['人','ren'],['大','da'],['小','xiao'],['中','zhong'],['国','guo'],['天','tian'],['地','di'],['日','ri'],['月','yue'],['年','nian'],['时','shi'],['间','jian'],['分','fen'],['秒','miao'],['电','dian'],['话','hua'],['手','shou'],['机','ji'],['工','gong'],['作','zuo'],['生','sheng'],['活','huo'],['学','xue'],['习','xi'],['新','xin'],['老','lao'],['师','shi'],['朋','peng'],['友','you'],['家','jia'],['水','shui'],['火','huo'],['金','jin'],['木','mu'],['土','tu'],['风','feng'],['云','yun'],['星','xing'],['心','xin'],['想','xiang'],['爱','ai'],['快','kuai'],['乐','le'],['数','shu'],['字','zi'],['录','lu'],['入','ru'],['速','su'],['度','du'],['练','lian'],['打','da'],['键','jian'],['盘','pan'],['努','nu'],['力','li'],['坚','jian'],['持','chi'],['进','jin'],['步','bu'],['成','cheng'],['功','gong'],['梦','meng'],['未','wei'],['来','lai']];
+const ZH_CI = [['中国','zhong guo'],['人民','ren min'],['学习','xue xi'],['工作','gong zuo'],['生活','sheng huo'],['时间','shi jian'],['世界','shi jie'],['电脑','dian nao'],['手机','shou ji'],['天气','tian qi'],['朋友','peng you'],['老师','lao shi'],['学生','xue sheng'],['家庭','jia ting'],['国家','guo jia'],['银行','yin hang'],['会计','kuai ji'],['财务','cai wu'],['数据','shu ju'],['输入','shu ru'],['速度','su du'],['练习','lian xi'],['打字','da zi'],['键盘','jian pan'],['努力','nu li'],['坚持','jian chi'],['进步','jin bu'],['成功','cheng gong'],['梦想','meng xiang'],['未来','wei lai'],['春天','chun tian'],['阳光','yang guang'],['微笑','wei xiao'],['加油','jia you']];
+const ZH_CHENGYU = [['一心一意','yi xin yi yi'],['十全十美','shi quan shi mei'],['百发百中','bai fa bai zhong'],['千军万马','qian jun wan ma'],['万水千山','wan shui qian shan'],['天长地久','tian chang di jiu'],['人山人海','ren shan ren hai'],['马到成功','ma dao cheng gong'],['心想事成','xin xiang shi cheng'],['一帆风顺','yi fan feng shun'],['五湖四海','wu hu si hai'],['三心二意','san xin er yi'],['四面八方','si mian ba fang'],['独一无二','du yi wu er'],['千变万化','qian bian wan hua'],['春华秋实','chun hua qiu shi']];
+const ZH_POEM = [['床前明月光','chuang qian ming yue guang'],['疑是地上霜','yi shi di shang shuang'],['举头望明月','ju tou wang ming yue'],['低头思故乡','di tou si gu xiang'],['春眠不觉晓','chun mian bu jue xiao'],['处处闻啼鸟','chu chu wen ti niao'],['白日依山尽','bai ri yi shan jin'],['黄河入海流','huang he ru hai liu'],['欲穷千里目','yu qiong qian li mu'],['更上一层楼','geng shang yi ceng lou'],['海内存知己','hai nei cun zhi ji'],['天涯若比邻','tian ya ruo bi lin'],['会当凌绝顶','hui dang ling jue ding'],['一览众山小','yi lan zhong shan xiao'],['但愿人长久','dan yuan ren chang jiu'],['千里共婵娟','qian li gong chan juan']];
+const ENG_NUM = ['order 1024','unit 305','total 68','year 2026','room 12','batch 7','item 45','code 8080','page 19','qty 240','ref 31','line 8'];
+const ENG_PASSAGE2 = 'Accurate typing is a habit built one keystroke at a time. Keep your wrists relaxed, your eyes on the screen, and your fingers close to the home row. When you feel the urge to rush, slow down for a moment: speed is the reward for accuracy, never the goal itself.';
+const ZH_NAMES = [['西安','xi an'],['兰州','lan zhou'],['张伟','zhang wei'],['李娜','li na'],['王芳','wang fang'],['刘洋','liu yang'],['陈静','chen jing'],['北京','bei jing'],['上海','shang hai'],['广州','guang zhou'],['成都','cheng du'],['杭州','hang zhou'],['南京','nan jing'],['武汉','wu han'],['重庆','chong qing'],['苏州','su zhou']];
+const ZH_PASSAGE = [['今天的练习从基准键位开始','jin tian de lian xi cong ji zhun jian wei kai shi'],['保持节奏眼睛看屏幕','bao chi jie zou yan jing kan ping mu'],['手指不要离开键盘','shou zhi bu yao li kai jian pan'],['每天坚持十分钟','mei tian jian chi shi fen zhong']];
+const ZH_SENTENCES = [['今天天气真不错','jin tian tian qi zhen bu cuo'],['我们一起去公园散步','wo men yi qi qu gong yuan san bu'],['熟能生巧贵在坚持','shu neng sheng qiao gui zai jian chi'],['每天进步一点点','mei tian jin bu yi dian dian'],['成功属于努力的人','cheng gong shu yu nu li de ren'],['电脑输入需要多加练习','dian nao shu ru xu yao duo jia lian xi'],['数字录入要又快又准','shu zi lu ru yao you kuai you zhun'],['坚持练习终会进步','jian chi lian xi zhong hui jin bu'],['细节决定成败','xi jie jue ding cheng bai'],['态度决定高度','tai du jue ding gao du'],['今天你练习了吗','jin tian ni lian xi le ma'],['好习惯从每天开始','hao xi guan cong mei tian kai shi'],['一分耕耘一分收获','yi fen geng yun yi fen shou huo'],['千里之行始于足下','qian li zhi xing shi yu zu xia']];
+
+/* ============ 代码题库 ============ */
+const CODE_SYMBOLS = ['()','[]','{}','(){}','[];','{};','=>','==','+=','-=','*=','/=','::','//','...','_',';','"','#','()=>','[]()','{},','();'];
+const CODE_HTML = ['<div class="box">','</div>','<span id="x">','</span>','<ul class="list">','</ul>','<a href="#">','</a>','<p>text</p>','<img src="a.png">','<h2 class="t">','</h2>'];
+const CODE_SQL = ['select * from users','where id = 1','order by name','group by city','insert into t','update users set','delete from t','limit 10','select count(*)','and age > 18'];
+const CODE_SHELL = ['ls -la','cd ..','git status','git commit -m "init"','npm run build','docker ps -a','ssh user@host','grep -r "key" .','mkdir -p src','chmod +x run.sh'];
+const CODE_PY = [
+  'print("hello world")',
+  'for i in range(10):',
+  'if x > 0:',
+  'def add(a, b):',
+  'return a + b',
+  'items = [1, 2, 3]',
+  'data = {"k": "v"}',
+  'while n < 100:',
+  'import os, sys',
+  'class Node:',
+  'try: run()',
+  'x = x * 2 + 1',
+  'name = "type"',
+  'len(items) > 0',
+  'result = min(a, b)',
+  'for k in data.keys():'
+];
+const CODE_JS = [
+  'const sum = (a, b) => a + b;',
+  'let list = [1, 2, 3];',
+  'function main() {',
+  'if (ok) { start(); }',
+  'const name = "type";',
+  'for (let i = 0; i < 5; i++) {',
+  'try { run(); } catch (e) {}',
+  'return items.filter(x => x > 0);',
+  'console.log("done");',
+  'const map = new Map();',
+  'export default main;',
+  'async function load() {}',
+  'const box = { w: 10, h: 20 };'
+];
+
+/* ============ 课程数据 ============ */
+const COURSES = [
+  {
+    id: 'beginner', no: '01', name: '数字入门', tag: 'NUM · 基础', kind: '数字小键盘',
+    lang: 'num', color: '#4c8dff', glyph: '123',
+    desc: '从 1·2·3 下排触键到全键位复习，建立右手 4·5·6 基准位与肌肉记忆。',
+    lessons: [
+      { id: 'b1', name: '1·2·3 基础触键', desc: '食指、中指、无名指下排键位', kind: 'digits', pool: '123', len: 60 },
+      { id: 'b2', name: '4·5·6 基准键位', desc: '小键盘基准位，右手常驻', kind: 'digits', pool: '456', len: 60 },
+      { id: 'b3', name: '7·8·9 上排伸展', desc: '上排数字的伸展触键', kind: 'digits', pool: '789', len: 60 },
+      { id: 'b4', name: '0 与小数点', desc: '拇指与无名指的配合', kind: 'digits', pool: '0.', len: 40 },
+      { id: 'b5', name: '数字综合 1–9', desc: '全数字键位综合练习', kind: 'digits', pool: '123456789', len: 80 },
+      { id: 'b6', name: '全键位总复习', desc: '0–9 与小数点完整组合', kind: 'digits', pool: '0123456789.', len: 90 },
+      { id: 'b7', name: '基准位循环', desc: '4·5·6 与 0 的循环触键', kind: 'digits', pool: '4560', len: 70 },
+      { id: 'b8', name: '上下排交替', desc: '1·4·7 与 3·6·9 交替伸展', kind: 'digits', pool: '147369258', len: 90 }
+    ]
+  },
+  {
+    id: 'intermediate', no: '02', name: '数字进阶', tag: 'NUM · 提速', kind: '数字小键盘',
+    lang: 'num', color: '#46c872', glyph: '999',
+    desc: '多位连打与无间隔冲刺，把准确率转化成稳定的手速。',
+    lessons: [
+      { id: 'i1', name: '两位数连打', desc: '随机两位数连续录入', kind: 'nums', min: 10, max: 99, len: 100 },
+      { id: 'i2', name: '三位数连打', desc: '随机三位数连续录入', kind: 'nums', min: 100, max: 999, len: 120 },
+      { id: 'i3', name: '无间隔冲刺', desc: '高速连打，挑战手速极限', kind: 'digits', pool: '0123456789', len: 150 },
+      { id: 'i4', name: '小数录入', desc: '含小数点的数字录入', kind: 'digits', pool: '0123456789.', len: 110 },
+      { id: 'i5', name: '符号混编', desc: '数字与 + - 符号组合', kind: 'digits', pool: '0123456789+-', len: 110 },
+      { id: 'i6', name: '四位数连打', desc: '千位数字连续录入', kind: 'nums', min: 1000, max: 9999, len: 120 },
+      { id: 'i7', name: '不定长数字', desc: '2–6 位混合长度连打', kind: 'numvar', len: 130 }
+    ]
+  },
+  {
+    id: 'senior', no: '03', name: '财务实战', tag: 'NUM · 场景', kind: '数字小键盘',
+    lang: 'num', color: '#e58b2e', glyph: '¥',
+    desc: '金额、负数、传票翻打与运算符号，对应财务、会计、银行柜面真实录入。',
+    lessons: [
+      { id: 's1', name: '金额录入', desc: '多位金额带两位小数', kind: 'money', len: 110 },
+      { id: 's2', name: '财务凭证', desc: '正负金额混合录入', kind: 'moneyNeg', len: 110 },
+      { id: 's3', name: '传票翻打', desc: '模拟传票：金额与日期速录', kind: 'ticket', len: 130 },
+      { id: 's4', name: '运算录入', desc: '数字与加减乘除符号连打', kind: 'ops', len: 110 },
+      { id: 's5', name: '综合速录挑战', desc: '金额、负数、日期、符号全混编', kind: 'mixed', len: 130 },
+      { id: 's6', name: '巅峰冲刺', desc: '超长连打，挑战专业级速度', kind: 'digits', pool: '0123456789.', len: 170 },
+      { id: 's7', name: '日期录入', desc: '年.月.日 与短日期格式', kind: 'dates', len: 110 },
+      { id: 's8', name: '大额凭证', desc: '六至八位大额金额连打', kind: 'moneyBig', len: 120 }
+    ]
+  },
+  {
+    id: 'english', no: '04', name: '英文盲打', tag: 'EN', kind: 'QWERTY',
+    lang: 'eng', color: '#3fc8d8', glyph: 'abc',
+    desc: 'ASDF · JKL 基准键位起步，从字母到短语、句子与短文，练成英文盲打。',
+    lessons: [
+      { id: 'e1', name: '字母入门', desc: '26 个字母基准指法练习', kind: 'letters', len: 80 },
+      { id: 'e2', name: '高频单词', desc: '日常高频英文单词连打', kind: 'words', len: 90 },
+      { id: 'e3', name: '常用短语', desc: '双词与三词短语速打', kind: 'phrases', len: 90 },
+      { id: 'e4', name: '句子速打', desc: '日常句子连续录入', kind: 'sentences', len: 110 },
+      { id: 'e5', name: '短文挑战', desc: '短篇段落综合冲刺', kind: 'passage', len: 130 },
+      { id: 'e6', name: '英文数字混排', desc: '单词与编号、数量混合录入', kind: 'engnum', len: 110 },
+      { id: 'e7', name: '长段耐力', desc: '长段落连续盲打', kind: 'passage2', len: 200 }
+    ]
+  },
+  {
+    id: 'chinese', no: '05', name: '中文拼音', tag: '拼音', kind: 'QWERTY · 拼音',
+    lang: 'zh', color: '#f5c451', glyph: '拼',
+    desc: '眼看汉字、指击拼音，从单字到双字词、成语、诗词与整句。',
+    lessons: [
+      { id: 'c1', name: '单字拼音', desc: '常用汉字拼音录入', kind: 'zi', len: 80 },
+      { id: 'c2', name: '双字词语', desc: '常用双字词拼音速打', kind: 'ci', len: 90 },
+      { id: 'c3', name: '成语四字', desc: '经典成语拼音连打', kind: 'chengyu', len: 90 },
+      { id: 'c4', name: '诗词名句', desc: '千古名句拼音录入', kind: 'poem', len: 100 },
+      { id: 'c5', name: '句子综合', desc: '日常句子拼音挑战', kind: 'zhsentence', len: 110 },
+      { id: 'c6', name: '姓氏地名', desc: '常见姓氏与城市名拼音', kind: 'zhname', len: 90 },
+      { id: 'c7', name: '段落长打', desc: '整段汉字拼音连打', kind: 'zhpassage', len: 160 }
+    ]
+  },
+  {
+    id: 'code', no: '06', name: '代码手感', tag: 'CODE', kind: 'QWERTY · 符号',
+    lang: 'code', color: '#b07cf0', glyph: '{}',
+    desc: '括号、引号、下划线与运算符号专项，再到 Python / JavaScript 片段，练出代码手感。',
+    lessons: [
+      { id: 'k1', name: '符号与括号', desc: '() [] {} 与 => 等符号组合', kind: 'codesym', len: 70 },
+      { id: 'k2', name: 'Python 片段', desc: 'print、for、if 等常用语句', kind: 'codepy', len: 95 },
+      { id: 'k3', name: 'JavaScript 片段', desc: 'const、function、箭头函数', kind: 'codejs', len: 95 },
+      { id: 'k4', name: 'HTML 标签', desc: 'div、span、属性与闭合标签', kind: 'codehtml', len: 95 },
+      { id: 'k5', name: 'SQL 语句', desc: 'select、where、order by', kind: 'codesql', len: 95 },
+      { id: 'k6', name: '终端命令', desc: 'ls、git、npm 常用命令', kind: 'codeshell', len: 90 }
+    ]
+  }
+];
+function lessonById(id) {
+  for (const c of COURSES) for (const l of c.lessons) if (l.id === id) return { course: c, lesson: l };
+  return null;
+}
+
+/* ============ 课程内容生成 ============ */
+function genLesson(def) {
+  let tokens = [];
+  const tok = (t, zh) => tokens.push({ t, zh });
+  const zhTok = (z, p) => { const syl = p.split(' '); syl.forEach((s, i) => tok(s, z[i] || '')); };
+  const ZH_NO_SPACE = ['zi', 'ci', 'chengyu', 'poem', 'zhsentence', 'zhname', 'zhpassage'];
+  const join = () => tokens.map(o => o.t).join(ZH_NO_SPACE.indexOf(def.kind) >= 0 ? '' : ' ');
+  const zhBounds = () => { const b = []; let c = 0; tokens.forEach(o => { c += o.t.length; b.push(c); }); return b; };
+  const trim = () => { let t = join(); while (t.length > def.len) { tokens.pop(); t = join(); } return t; };
+  const zhArr = () => tokens.map(o => o.zh);
+
+  switch (def.kind) {
+    case 'digits': { let s = ''; for (let i = 0; i < def.len; i++) s += pick(def.pool); return { text: s, zh: null }; }
+    case 'nums': { let s = ''; while (s.length < def.len) s += rnd(def.min, def.max); return { text: s.slice(0, def.len), zh: null }; }
+    case 'money': { let s = ''; while (s.length < def.len) s += rnd(1, 99999) + '.' + pad2(rnd(0, 99)); return { text: s.slice(0, def.len), zh: null }; }
+    case 'moneyNeg': { let s = ''; while (s.length < def.len) s += (Math.random() < 0.5 ? '-' : '') + rnd(1, 9999) + '.' + pad2(rnd(0, 99)); return { text: s.slice(0, def.len), zh: null }; }
+    case 'ticket': {
+      let s = '';
+      while (s.length < def.len) {
+        if (Math.random() < 0.55) s += rnd(1, 9999) + '.' + pad2(rnd(0, 99));
+        else s += rnd(2000, 2029) + '.' + pad2(rnd(1, 12)) + '.' + pad2(rnd(1, 28));
+      }
+      return { text: s.slice(0, def.len), zh: null };
+    }
+    case 'ops': { let s = ''; while (s.length < def.len) s += rnd(1, 999) + pick('+-*/'); return { text: s.slice(0, def.len), zh: null }; }
+    case 'mixed': {
+      let s = '';
+      while (s.length < def.len) {
+        const r = Math.random();
+        if (r < 0.3) s += rnd(1, 9999) + '.' + pad2(rnd(0, 99));
+        else if (r < 0.5) s += (Math.random() < 0.5 ? '-' : '') + rnd(1, 999);
+        else if (r < 0.7) s += rnd(2000, 2029) + '.' + pad2(rnd(1, 12)) + '.' + pad2(rnd(1, 28));
+        else s += pick('0123456789+/*');
+      }
+      return { text: s.slice(0, def.len), zh: null };
+    }
+    case 'letters': { let s = ''; for (let i = 0; i < def.len; i++) s += pick('abcdefghijklmnopqrstuvwxyz'); return { text: s, zh: null }; }
+    case 'words': while (join().length < def.len) tok(pick(ENG_WORDS)); return { text: trim(), zh: null };
+    case 'phrases': while (join().length < def.len) pick(ENG_PHRASES).split(' ').forEach(w => tok(w)); return { text: trim(), zh: null };
+    case 'sentences': while (join().length < def.len) pick(ENG_SENTENCES).split(' ').forEach(w => tok(w)); return { text: trim(), zh: null };
+    case 'passage': ENG_PASSAGE.split(' ').forEach(w => tok(w)); return { text: join(), zh: null };
+    case 'zi': while (join().length < def.len) { const it = pick(ZH_CHARS); zhTok(it[0], it[1]); } return { text: trim(), zh: zhArr(), bounds: zhBounds() };
+    case 'ci': while (join().length < def.len) { const it = pick(ZH_CI); zhTok(it[0], it[1]); } return { text: trim(), zh: zhArr(), bounds: zhBounds() };
+    case 'chengyu': while (join().length < def.len) { const it = pick(ZH_CHENGYU); zhTok(it[0], it[1]); } return { text: trim(), zh: zhArr(), bounds: zhBounds() };
+    case 'poem': while (join().length < def.len) { const it = pick(ZH_POEM); zhTok(it[0], it[1]); } return { text: trim(), zh: zhArr(), bounds: zhBounds() };
+    case 'zhsentence': while (join().length < def.len) { const it = pick(ZH_SENTENCES); zhTok(it[0], it[1]); } return { text: trim(), zh: zhArr(), bounds: zhBounds() };
+    case 'numvar': { let s = ''; while (s.length < def.len) s += rnd(10, 999999); return { text: s.slice(0, def.len), zh: null }; }
+    case 'dates': { let s = ''; while (s.length < def.len) { const y = rnd(2018, 2029), m = pad2(rnd(1, 12)), d = pad2(rnd(1, 28)); s += (Math.random() < 0.5 ? y + '.' + m + '.' + d : rnd(1, 12) + '.' + d) + '-'; } return { text: s.slice(0, def.len), zh: null }; }
+    case 'moneyBig': { let s = ''; while (s.length < def.len) s += rnd(100000, 99999999) + '.' + pad2(rnd(0, 99)); return { text: s.slice(0, def.len), zh: null }; }
+    case 'engnum': { let s = ''; while (s.length < def.len) s += pick(ENG_NUM) + ' '; return { text: s.trim().slice(0, def.len).trim(), zh: null }; }
+    case 'passage2': { return { text: ENG_PASSAGE2, zh: null }; }
+    case 'zhname': while (join().length < def.len) { const it = pick(ZH_NAMES); zhTok(it[0], it[1]); } return { text: trim(), zh: zhArr(), bounds: zhBounds() };
+    case 'zhpassage': while (join().length < def.len) { const it = pick(ZH_PASSAGE); zhTok(it[0], it[1]); } return { text: trim(), zh: zhArr(), bounds: zhBounds() };
+    case 'codehtml': { let t = ''; while (t.length < def.len) t += pick(CODE_HTML) + ' '; return { text: t.trim(), zh: null }; }
+    case 'codesql': { let t = ''; while (t.length < def.len) t += pick(CODE_SQL) + ' '; return { text: t.trim(), zh: null }; }
+    case 'codeshell': { let t = ''; while (t.length < def.len) t += pick(CODE_SHELL) + ' '; return { text: t.trim(), zh: null }; }
+    case 'codesym': { const out = []; while (out.join(' ').length < def.len) out.push(pick(CODE_SYMBOLS)); return { text: out.join(' '), zh: null }; }
+    case 'codepy': { let t = ''; while (t.length < def.len) t += pick(CODE_PY) + ' '; return { text: t.trim(), zh: null }; }
+    case 'codejs': { let t = ''; while (t.length < def.len) t += pick(CODE_JS) + ' '; return { text: t.trim(), zh: null }; }
+  }
+  return { text: '', zh: null };
+}
+function fingersOf(def, lang) {
+  const set = new Set();
+  if (lang === 'num') {
+    const pool = def.kind === 'digits' ? def.pool : CHARSET;
+    for (const ch of pool) if (FINGERS[ch]) set.add(FINGERS[ch]);
+  } else {
+    const pool = lang === 'eng' ? CHARSET_ENG : lang === 'zh' ? CHARSET_ZH : CHARSET_CODE;
+    for (const ch of pool) { const f = QW_FINGERS[baseKey(ch.toLowerCase())]; if (f) set.add(QW_TYPE[f]); }
+  }
+  return FINGER_ORDER.filter(f => set.has(f.id));
+}
+
+/* ============ 评级 ============ */
+const GRADE_TABLE = {
+  num:  [[200, 98], [150, 95], [110, 90], [80, 85]],
+  eng:  [[70, 98], [55, 95], [40, 90], [28, 85]],
+  zh:   [[60, 98], [45, 95], [32, 90], [22, 85]],
+  code: [[190, 98], [150, 95], [115, 90], [85, 85]]
+};
+const GRADE_LETTERS = ['S', 'A', 'B', 'C'];
+function gradeOf(kpm, acc, lang) {
+  const tb = GRADE_TABLE[lang] || GRADE_TABLE.num;
+  for (let i = 0; i < tb.length; i++) {
+    if (acc >= tb[i][1] && kpm >= tb[i][0]) return GRADE_LETTERS[i];
+  }
+  return 'D';
+}
+function starsOf(grade) { return ({ S: 3, A: 3, B: 2, C: 1, D: 0 })[grade] || 0; }
+function starsHTML(n) {
+  let h = '';
+  for (let i = 0; i < 3; i++) h += i < n ? '★' : '<span class="off">★</span>';
+  return '<span class="stars">' + h + '</span>';
+}
+const FreeMode = {
+  get() { return localStorage.getItem('numtyper.free') === '1'; },
+  set(v) { localStorage.setItem('numtyper.free', v ? '1' : '0'); }
+};
+function isUnlocked(course, idx) {
+  if (FreeMode.get() || idx === 0) return true;
+  return !!Store.get(course.lessons[idx - 1].id);
+}
+function chapterStats(course) {
+  let done = 0, stars = 0, best = 0;
+  course.lessons.forEach(function (l) {
+    const r = Store.get(l.id);
+    if (r) { done++; stars += starsOf(r.grade); best = Math.max(best, r.kpm); }
+  });
+  return { done: done, total: course.lessons.length, stars: stars, maxStars: course.lessons.length * 3, best: best };
+}
+
+/* ============ toast ============ */
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ============ 练习引擎 ============ */
+let L = null; // {def, course, id, text, cells[], idx, errs, total, bestStreak, streak, startAt, timer, active}
+let blindMode = false;
+
+function startLesson(lessonId) {
+  const found = lessonById(lessonId);
+  if (!found) return;
+  const order = found.course.lessons.indexOf(found.lesson);
+  if (!isUnlocked(found.course, order)) {
+    toast('先完成上一关，或开启跳关模式');
+    location.hash = '#/chapter/' + found.course.id;
+    return;
+  }
+  beginSession(found, null);
+}
+
+function beginSession(found, exam) {
+  const g = genLesson(found.lesson);
+  const order = found.course.lessons.indexOf(found.lesson);
+  L = {
+    course: found.course, def: found.lesson, id: found.lesson.id,
+    lang: found.course.lang || 'num',
+    text: g.text, zh: g.zh, bounds: g.bounds || null,
+    idx: 0, errs: 0, total: 0, streak: 0, bestStreak: 0, spacesDone: 0,
+    startAt: null, timer: null, active: false, exam: exam || null
+  };
+  stopSpeak();
+  switchView('lesson');
+  $('#view-lesson').classList.toggle('qw-mode', L.lang !== 'num');
+  $('#l-course').textContent = found.course.no + ' · ' + found.course.name;
+  $('#l-name').textContent = exam
+    ? exam.dur + ' 秒 · ' + found.lesson.name
+    : order + 1 + '/' + found.course.lessons.length + ' · ' + found.lesson.name;
+  $('#s-unit').textContent = unitLabel(L.lang);
+  $('#r-unit').textContent = '速度 ' + unitLabel(L.lang);
+  $('#hint-main').textContent = exam
+    ? '限时考核 · 时间到自动交卷'
+    : L.lang === 'num'
+      ? '眼睛不看键盘，保持正确坐姿'
+      : L.lang === 'eng'
+        ? 'Eyes on screen · Keep home row position'
+        : L.lang === 'zh'
+          ? '眼看汉字，指击拼音'
+          : '括号与符号同样盲打，手不离基准键位';
+  $('#hint-keys').textContent = exam
+    ? '考核模式 · 不可撤销 · Esc 退出'
+    : '大写加 Shift · F1 重打 · Backspace 撤销 · Esc 返回';
+  renderCells();
+  renderBoard();
+  renderFingerHint();
+  renderHanzi(false);
+  updateStats(true);
+  $('#progress-fill').style.width = '0%';
+  $('#result-overlay').classList.add('hidden');
+  runCountdown(function () {
+    if (!L) return;
+    L.active = true;
+    if (L.exam) {
+      L.startAt = Date.now();
+      L.exam.endsAt = Date.now() + L.exam.dur * 1000;
+      startExamClock();
+    }
+  });
+}
+
+let cdWrap = null; // 倒计时覆盖层
+function runCountdown(done) {
+  document.querySelectorAll('.countdown').forEach(el => el.remove());
+  cdWrap = document.createElement('div');
+  cdWrap.className = 'countdown';
+  cdWrap.innerHTML = '<div class="num" id="cd-num">3</div><div class="lb">盲打准备 · 保持正确坐姿</div>';
+  document.body.appendChild(cdWrap);
+  let n = 3;
+  const iv = setInterval(() => {
+    n--;
+    if (n === 0) {
+      clearInterval(iv);
+      if (cdWrap) cdWrap.remove();
+      cdWrap = null;
+      if (!L) return;
+      done();
+    } else {
+      cdWrap.querySelector('#cd-num').textContent = n;
+    }
+  }, 700);
+}
+
+function renderCells() {
+  const wrap = $('#cells');
+  wrap.innerHTML = '';
+  L.cells = [];
+  const t = L.text;
+  for (let i = 0; i < t.length; i++) {
+    const d = document.createElement('div');
+    d.className = 'cell' + (t[i] === ' ' ? ' space' : '');
+    d.textContent = t[i];
+    wrap.appendChild(d);
+    L.cells.push(d);
+  }
+  updateCellState();
+}
+
+function updateCellState() {
+  const i = L.idx;
+  if (i > 0) {
+    L.cells[i - 1].classList.add('done');
+    L.cells[i - 1].classList.remove('cur');
+  }
+  if (i < L.cells.length) {
+    const c = L.cells[i];
+    c.classList.add('cur');
+    c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+
+function renderBoard() {
+  const cur = L.idx < L.text.length ? L.text[L.idx] : null;
+  const board = $('#lesson-keypad');
+  $('#kp-cap').textContent = L.lang === 'num' ? 'NUM 小键盘' : 'QWERTY 键盘';
+  $('#kp-note').textContent = L.lang === 'num'
+    ? '没有小键盘？主键盘数字行同样有效'
+    : '基准键位 ASDF · JKL，食指定位在 F / J';
+  board.innerHTML = L.lang === 'num' ? keypadHTML(cur) : qwertyHTML(cur, L.lang === 'code');
+}
+
+function fingerFor(ch) {
+  if (L.lang === 'num') return FINGERS[ch] || 'idx';
+  return QW_FINGERS[baseKey((ch || ' ').toLowerCase())] || 'rpk';
+}
+
+function renderFingerHint() {
+  const cur = L.idx < L.text.length ? L.text[L.idx] : '—';
+  const f = fingerFor(cur);
+  const isQ = L.lang !== 'num';
+  const name = isQ ? (QW_FINGER_NAME[f] || '拇指') : (FINGER_NAME[f] || '食指');
+  const type = isQ ? (QW_TYPE[f] || 'idx') : f;
+  $('#fh-finger').textContent = name;
+  const needShift = cur.length === 1 && (/[A-Z]/.test(cur) || Object.prototype.hasOwnProperty.call(SHIFT_MAP, cur));
+  $('#fh-key').textContent = needShift ? '⇧ + ' + cur : cur;
+  $('#fingers-row').innerHTML = FINGER_ORDER.map(fd =>
+    '<div class="finger-chip' + (fd.id === type ? ' on' : '') + '" style="background:' + FINGER_COLOR[fd.id] + '">' + fd.name + '</div>'
+  ).join('');
+  $('#finger-hint').style.display = blindMode ? 'none' : '';
+}
+
+function zhDone() {
+  if (!L || !L.bounds || !L.bounds.length) return 0;
+  let n = 0;
+  for (let i = 0; i < L.bounds.length; i++) { if (L.idx >= L.bounds[i]) n++; else break; }
+  return n;
+}
+function renderHanzi(final) {
+  const el = $('#hanzi-strip');
+  if (!L.zh) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
+  const curIdx = final ? L.zh.length : zhDone();
+  el.innerHTML = L.zh.map((z, i) => {
+    let cls = 'hz';
+    if (i < curIdx) cls += ' done';
+    else if (i === curIdx && !final) cls += ' cur';
+    return '<span class="' + cls + '">' + z + '</span>';
+  }).join('');
+}
+
+function speedOf(L, sec) {
+  if (sec <= 0) return 0;
+  if (L.lang === 'eng') return Math.round((L.total / 5) * 60 / sec);
+  if (L.lang === 'zh') {
+    return Math.round(zhDone() * 60 / sec);
+  }
+  return Math.round(L.total * 60 / sec);
+}
+function unitLabel(lang) {
+  return lang === 'eng' ? '词/分' : lang === 'zh' ? '字/分' : '键/分';
+}
+function unitOf(L) { return unitLabel(L.lang); }
+function charSetOf(lang) {
+  return lang === 'num' ? CHARSET : lang === 'eng' ? CHARSET_ENG : lang === 'zh' ? CHARSET_ZH : CHARSET_CODE;
+}
+function updateStats(forceZero) {
+  const sec = forceZero || !L.startAt ? 0 : (Date.now() - L.startAt) / 1000;
+  const kpm = speedOf(L, sec);
+  const acc = L.total + L.errs > 0 ? Math.round(100 * L.total / (L.total + L.errs)) : 100;
+  $('#s-kpm').textContent = kpm;
+  $('#s-acc').textContent = L.total === 0 ? '—' : acc + '%';
+  $('#s-time').textContent = L.exam ? fmtTime(examLeft()) : fmtTime(sec);
+  $('#s-time').classList.toggle('danger', !!L.exam && examLeft() <= 10);
+  $('#s-streak').textContent = L.streak;
+  $('#progress-fill').style.width = (L.exam
+    ? 100 * (1 - examLeft() / Math.max(1, L.exam.dur))
+    : 100 * L.idx / Math.max(1, L.text.length)) + '%';
+}
+
+function onKey(e) {
+  if (!L || !L.active) {
+    if (e.key === 'Escape') exitLesson();
+    return;
+  }
+  if (e.key === 'Escape') { exitLesson(); return; }
+  if (e.key === 'Backspace') {
+    e.preventDefault();
+    if (L.exam) return;
+    if (L.idx > 0) {
+      L.idx--;
+      const ch = L.text[L.idx];
+      if (ch === ' ') L.spacesDone--;
+      L.cells[L.idx].classList.remove('done');
+      updateCellState();
+      if (L.zh) renderHanzi(false);
+      updateStats();
+    }
+    return;
+  }
+  if (e.key === 'F1') { e.preventDefault(); if (L.exam) return; restartLesson(); return; }
+  const cs = charSetOf(L.lang);
+  const k = e.key;
+  if (k.length !== 1) return;
+  /* 大小写敏感：大写字母需按住 Shift；小写字母等价放行 */
+  if (!cs.includes(k) && !cs.includes(k.toLowerCase())) return;
+  e.preventDefault();
+  if (!L.startAt) L.startAt = Date.now();
+  const expected = L.text[L.idx];
+  if (k === expected) {
+    L.idx++; L.total++; L.streak++;
+    if (expected === ' ') L.spacesDone++;
+    if (L.streak > L.bestStreak) L.bestStreak = L.streak;
+    AudioFX.key();
+    updateCellState();
+    if (L.zh) renderHanzi(L.idx >= L.text.length);
+    updateStats();
+    if (L.idx >= L.text.length) finishLesson();
+  } else {
+    L.errs++; L.streak = 0;
+    ErrKeys.add(expected);
+    AudioFX.err();
+    const cell = L.cells[L.idx];
+    cell.classList.remove('err');
+    void cell.offsetWidth;
+    cell.classList.add('err');
+    updateStats();
+  }
+}
+
+function finishLesson() {
+  if (!L) return;
+  L.active = false;
+  clearInterval(L.timer);
+  const isExam = !!L.exam;
+  const sec = L.startAt ? (Date.now() - L.startAt) / 1000 : 0;
+  const useSec = isExam ? Math.max(1, Math.min(sec || 1, L.exam.dur)) : sec;
+  let kpm = 0;
+  if (L.lang === 'eng') kpm = useSec > 0 ? Math.round((L.total / 5) * 60 / useSec) : 0;
+  else if (L.lang === 'zh') kpm = useSec > 0 ? Math.round(zhDone() * 60 / useSec) : 0;
+  else kpm = useSec > 0 ? Math.round(L.total * 60 / useSec) : 0;
+  const acc = L.total + L.errs > 0 ? Math.round(100 * L.total / (L.total + L.errs)) : 100;
+  const grade = gradeOf(kpm, acc, L.lang);
+  const score = Math.round(kpm * acc);
+  let isRecord = false;
+
+  if (isExam) {
+    const typ = EXAM_TYPES.filter(function (t) { return t.id === L.exam.type; })[0];
+    Exams.push({
+      ts: Date.now(), type: L.exam.type, typeName: typ ? typ.name : '',
+      dur: L.exam.dur, kpm: kpm, acc: acc, grade: grade,
+      errs: L.errs, total: L.total, name: Profile.name(), cls: Profile.cls()
+    });
+    if (!License.isPro()) ExamQuota.add();
+    $('#r-title').textContent = 'EXAM · 限时考核 / ' + (typ ? typ.name : '');
+    $('#r-unlock').classList.add('hidden');
+  } else {
+    const prev = Store.get(L.id);
+    isRecord = !prev || score > prev.score;
+    const rec = { id: L.id, kpm, acc, grade, score, ts: Date.now(), lang: L.lang };
+    Store.save(rec);
+    History.push({ id: L.id, kpm: kpm, acc: acc, grade: grade, ts: rec.ts, lang: L.lang });
+    $('#r-title').textContent = L.course.no + ' · ' + L.course.name + ' / ' + L.def.name;
+    const at = L.course.lessons.indexOf(L.def);
+    const nextL = L.course.lessons[at + 1];
+    const unlockEl = $('#r-unlock');
+    unlockEl.textContent = nextL ? '下一关「' + nextL.name + '」已解锁' : '本章全部通关，可进入下一章节';
+    unlockEl.classList.remove('hidden');
+    if (isRecord && prev) toast('新纪录！成绩已保存');
+    else if (!prev) toast('成绩已保存');
+  }
+
+  AudioFX.finish();
+  if (L.zh) renderHanzi(true);
+
+  const g = $('#r-grade');
+  g.textContent = grade;
+  g.className = 'grade g' + grade;
+  $('#r-stars').innerHTML = starsHTML(starsOf(grade));
+  $('#r-record').classList.toggle('hidden', !isRecord);
+
+  $('#r-kpm').textContent = kpm;
+  $('#r-acc').textContent = acc + '%';
+  $('#r-time').textContent = fmtTime(useSec);
+  $('#r-err').textContent = L.errs;
+  $('#r-streak').textContent = L.bestStreak;
+  $('#r-total').textContent = L.total;
+  $('#r-next').classList.toggle('hidden', isExam);
+  $('#r-export').classList.toggle('hidden', !isExam);
+  $('#r-export').textContent = License.isPro() ? '导出成绩单' : '导出成绩单（PRO）';
+  $('#r-retry').textContent = isExam ? '重新考核' : '再练一次';
+  $('#result-overlay').classList.remove('hidden');
+}
+
+function restartLesson() {
+  if (!L) return;
+  if (L.exam) {
+    const t = L.exam.type, d = L.exam.dur;
+    L.active = false;
+    clearInterval(L.timer);
+    stopSpeak();
+    examType = t;
+    examDur = d;
+    startExam();
+    return;
+  }
+  const id = L.id;
+  const wasActive = L.active;
+  L.active = false;
+  clearInterval(L.timer);
+  stopSpeak();
+  startLesson(id);
+  if (!wasActive) { /* 倒计时会重新开始 */ }
+}
+
+function exitLesson() {
+  if (!L) { location.hash = '#/'; return; }
+  const cid = L.course.id;
+  clearInterval(L.timer);
+  stopSpeak();
+  L = null;
+  if (cdWrap) { cdWrap.remove(); cdWrap = null; }
+  $('#result-overlay').classList.add('hidden');
+  if (cid === 'exam') {
+    location.hash = '#/exam';
+    if (location.hash === '#/exam') { renderExam(); switchView('exam'); }
+    return;
+  }
+  location.hash = '#/chapter/' + cid;
+}
+
+/* ============ 首页：章节星图 ============ */
+function nextLessonGlobal() {
+  for (const c of COURSES) {
+    for (const l of c.lessons) if (!Store.get(l.id)) return { course: c, lesson: l };
+  }
+  return { course: COURSES[0], lesson: COURSES[0].lessons[0] };
+}
+function renderHome() {
+  const grid = $('#chap-grid');
+  grid.innerHTML = COURSES.map(function (c) {
+    const st = chapterStats(c);
+    const pct = Math.round(100 * st.done / st.total);
+    return (
+      '<button class="chap-card" data-chapter="' + c.id + '" style="--cc:' + c.color + '">' +
+        '<div class="chap-cover" style="background:linear-gradient(135deg,' + c.color + '33,' + c.color + '0c 48%,#0e1728 95%)">' +
+          '<div class="chap-no">' + c.no + '</div>' +
+          '<div class="chap-glyph">' + c.glyph + '</div>' +
+        '</div>' +
+        '<div class="chap-body">' +
+          '<div class="chap-top"><span class="chap-kind">' + c.tag + '</span><span class="chap-explore">已探索 ' + st.done + '/' + st.total + '</span></div>' +
+          '<h4>' + c.name + '</h4>' +
+          '<p>' + c.desc + '</p>' +
+          '<div class="chap-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="chap-foot"><span>' + st.total + ' 关 · ' + c.kind + '</span><span class="stars">★ ' + st.stars + '/' + st.maxStars + '</span></div>' +
+        '</div>' +
+      '</button>'
+    );
+  }).join('');
+
+  grid.querySelectorAll('.chap-card').forEach(function (btn) {
+    btn.addEventListener('click', function () { location.hash = '#/chapter/' + btn.dataset.chapter; });
+  });
+
+  let doneAll = 0, totalAll = 0;
+  COURSES.forEach(function (c) { const st = chapterStats(c); doneAll += st.done; totalAll += st.total; });
+  $('#star-prog').textContent = doneAll + '/' + totalAll;
+  $('#star-sub').textContent = COURSES.length + ' 个章节 · ' + totalAll + ' 关 · 完成前一关解锁下一关 · 三颗星为满星';
+
+  $('#hero-keypad').innerHTML = keypadHTML(null, 'hero-keypad');
+  $('#chart-keypad').innerHTML = keypadHTML(null);
+  $('#chart-legend').innerHTML = chartLegendHTML();
+}
+function gradeColor(g) {
+  return { S: '#f5c451', A: '#2fb3a0', B: '#4c8dff', C: '#e58b2e', D: '#5d7194' }[g] || '#5d7194';
+}
+
+/* ============ 章节详情 ============ */
+let currentChapter = null;
+function openChapter(id) {
+  const c = COURSES.filter(function (x) { return x.id === id; })[0];
+  if (!c) { location.hash = '#/'; return; }
+  currentChapter = c;
+  renderChapter(c);
+  switchView('chapter');
+}
+function renderChapter(c) {
+  const st = chapterStats(c);
+  const pct = Math.round(100 * st.done / st.total);
+  let nextIdx = -1;
+  for (let i = 0; i < c.lessons.length; i++) { if (!Store.get(c.lessons[i].id)) { nextIdx = i; break; } }
+  const goIdx = nextIdx < 0 ? c.lessons.length - 1 : nextIdx;
+
+  const banner = $('#chap-banner');
+  banner.style.background = 'linear-gradient(135deg,' + c.color + '2e,' + c.color + '0a 46%,#0e1728 92%)';
+  banner.innerHTML =
+    '<div class="eyebrow">CHAPTER ' + c.no + ' · ' + c.tag + '</div>' +
+    '<h1>' + c.name + '</h1>' +
+    '<p>' + c.desc + '</p>' +
+    '<div class="chap-kpis">' +
+      '<div class="k"><div class="v">' + st.done + '/' + st.total + '</div><div class="l">已探索</div></div>' +
+      '<div class="k"><div class="v">' + st.stars + '/' + st.maxStars + '</div><div class="l">已获星级</div></div>' +
+      '<div class="k"><div class="v">' + (st.best ? st.best : '—') + '</div><div class="l">本章最佳 ' + unitLabel(c.lang) + '</div></div>' +
+    '</div>' +
+    '<div class="go">' +
+      '<button class="btn btn-gold" id="chap-go">' + (st.done === 0 ? '开始第 1 关' : nextIdx < 0 ? '全部通关 · 再练一次' : '继续第 ' + (nextIdx + 1) + ' 关') + '</button>' +
+      '<div class="chap-bar" style="flex:1;min-width:130px"><i style="width:' + pct + '%"></i></div>' +
+    '</div>';
+
+  $('#level-list').innerHTML = c.lessons.map(function (l, i) {
+    const r = Store.get(l.id);
+    const unlocked = isUnlocked(c, i);
+    const flag = r ? '<span class="level-flag flag-done">已完成</span>' : '';
+    const bestTxt = r
+      ? r.kpm + ' ' + unitLabel(c.lang) + ' · ' + r.acc + '%'
+      : (unlocked ? '未练习' : '未解锁');
+    return (
+      '<button class="level-row' + (unlocked ? '' : ' locked') + '" data-lesson="' + l.id + '"' + (unlocked ? '' : ' data-locked="1"') + '>' +
+        '<span class="level-no">' + pad2(i + 1) + '</span>' +
+        '<div class="level-main"><h4>' + l.name + flag + '</h4><div class="d">' + l.desc + '</div></div>' +
+        '<span class="level-best' + (r ? '' : ' empty') + '">' + bestTxt + '</span>' +
+        '<span class="level-stars">' + (r ? starsHTML(starsOf(r.grade)) : '<span class="stars"><span class="off">★★★</span></span>') + '</span>' +
+      '</button>'
+    );
+  }).join('');
+
+  $('#level-list').querySelectorAll('.level-row').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.dataset.locked) { toast('先完成上一关，或开启跳关模式'); return; }
+      location.hash = '#/lesson/' + btn.dataset.lesson;
+    });
+  });
+  $('#chap-go').addEventListener('click', function () {
+    location.hash = '#/lesson/' + c.lessons[goIdx].id;
+  });
+  const fb = $('#btn-free');
+  fb.classList.toggle('on', FreeMode.get());
+  fb.textContent = '跳关模式：' + (FreeMode.get() ? '开' : '关');
+  $('#chap-crumb').textContent = '章节 · ' + c.no + ' ' + c.name;
+}
+
+/* ============ 我的成绩 ============ */
+function fmtDay(ts) {
+  const d = new Date(ts);
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
+function renderMe() {
+  const rows = [];
+  COURSES.forEach(function (c) {
+    c.lessons.forEach(function (l) { rows.push({ c: c, l: l, r: Store.get(l.id) }); });
+  });
+  const total = rows.length;
+  const doneRows = rows.filter(function (x) { return x.r; });
+  const done = doneRows.length;
+  const accAvg = done ? Math.round(doneRows.reduce(function (a, x) { return a + x.r.acc; }, 0) / done) : 0;
+  const kpmRows = doneRows.filter(function (x) { return x.c.lang !== 'eng' && x.c.lang !== 'zh'; });
+  const fastest = kpmRows.length ? kpmRows.reduce(function (a, x) { return Math.max(a, x.r.kpm); }, 0) : 0;
+  const days = History.days();
+
+  $('#me-kpis').innerHTML = [
+    { v: done + '/' + total, l: '已探索关卡' },
+    { v: done ? accAvg + '%' : '—', l: '平均正确率' },
+    { v: fastest ? fastest : '—', l: '最快键/分' },
+    { v: days, l: '练习天数' }
+  ].map(function (k) {
+    return '<div class="me-kpi"><div class="v">' + k.v + '</div><div class="l">' + k.l + '</div></div>';
+  }).join('');
+
+  $('#me-chapters').innerHTML = COURSES.map(function (c) {
+    const st = chapterStats(c);
+    const pct = Math.round(100 * st.done / st.total);
+    return '<div class="me-row"><span class="nm" style="color:' + c.color + '">' + c.no + ' ' + c.name + '</span>' +
+      '<span class="bar"><i style="width:' + pct + '%;background:' + c.color + '"></i></span>' +
+      '<span class="num">' + st.done + '/' + st.total + '</span></div>';
+  }).join('');
+  $('#me-prog-sum').textContent = done + '/' + total;
+
+  const hist = History.load().slice(0, 8);
+  $('#me-recent').innerHTML = hist.length ? hist.map(function (h) {
+    const f = lessonById(h.id);
+    const nm = f ? f.lesson.name : h.id;
+    const unit = unitLabel(h.lang || (f ? f.course.lang : 'num'));
+    return '<div class="me-row"><span class="g" style="color:' + gradeColor(h.grade) + '">' + h.grade + '</span>' +
+      '<span class="nm">' + nm + '</span>' +
+      '<span class="num">' + h.kpm + ' ' + unit + ' · ' + h.acc + '%</span>' +
+      '<span class="num" style="color:var(--dim)">' + fmtDay(h.ts) + '</span></div>';
+  }).join('') : '<div class="me-empty">还没有练习记录，先去章节星图挑一关。</div>';
+  $('#me-recent-sum').textContent = History.load().length + ' 条';
+
+  $('#me-best').innerHTML = COURSES.map(function (c) {
+    const st = chapterStats(c);
+    const bestRow = c.lessons.reduce(function (a, l) {
+      const r = Store.get(l.id);
+      return r && (!a || r.kpm > a.kpm) ? r : a;
+    }, null);
+    return '<div class="me-row"><span class="nm">' + c.name + '</span>' +
+      '<span class="num">' + (bestRow ? bestRow.kpm + ' ' + unitLabel(c.lang) : '未练习') + '</span>' +
+      '<span class="num">' + st.stars + '/' + st.maxStars + ' 星</span></div>';
+  }).join('');
+
+  renderBoard();
+  renderWeak();
+  renderProfile();
+  renderLicense();
+}
+
+/* ============ 视图切换与路由 ============ */
+function switchView(name) {
+  ['home', 'chapter', 'me', 'lesson', 'exam'].forEach(function (v) {
+    $('#view-' + v).classList.toggle('hidden', name !== v);
+  });
+  if (name !== 'home') window.scrollTo({ top: 0 });
+}
+function teardownLesson() {
+  if (L) { L.active = false; clearInterval(L.timer); L = null; stopSpeak(); }
+  if (cdWrap) { cdWrap.remove(); cdWrap = null; }
+  $('#result-overlay').classList.add('hidden');
+}
+function router() {
+  const h = location.hash.replace(/^#\/?/, '');
+  if (h.indexOf('lesson/') === 0) {
+    const id = h.slice('lesson/'.length);
+    if (lessonById(id)) startLesson(id);
+    else { location.hash = '#/'; }
+    return;
+  }
+  teardownLesson();
+  if (h === 'exam') {
+    renderExam();
+    switchView('exam');
+    return;
+  }
+  if (h.indexOf('chapter/') === 0) {
+    openChapter(h.slice('chapter/'.length));
+  } else if (h === 'me') {
+    renderMe();
+    switchView('me');
+  } else {
+    switchView('home');
+    renderHome();
+  }
+}
+
+/* ============ 事件绑定 ============ */
+document.addEventListener('keydown', onKey);
+window.addEventListener('hashchange', router);
+
+$('#hero-cta').addEventListener('click', () => {
+  const nx = nextLessonGlobal();
+  location.hash = '#/lesson/' + nx.lesson.id;
+});
+$('#hero-finger').addEventListener('click', () => {
+  $('#finger').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('#btn-home').addEventListener('click', () => { location.hash = '#/'; });
+$('#btn-me').addEventListener('click', () => { location.hash = '#/me'; });
+$('#chap-back').addEventListener('click', () => { location.hash = '#/'; });
+$('#me-back').addEventListener('click', () => { location.hash = '#/'; });
+$('#lesson-back').addEventListener('click', () => { exitLesson(); });
+$('#btn-free').addEventListener('click', () => {
+  FreeMode.set(!FreeMode.get());
+  toast(FreeMode.get() ? '跳关模式已开启，可任意选择关卡' : '已恢复顺序解锁');
+  if (currentChapter) renderChapter(currentChapter);
+});
+$('#btn-blind').addEventListener('click', function () {
+  blindMode = !blindMode;
+  this.classList.toggle('on', blindMode);
+  renderFingerHint();
+  toast(blindMode ? '盲打模式：已隐藏指法提示' : '已显示指法提示');
+});
+$('#btn-sound').addEventListener('click', function () {
+  const v = !AudioFX.get();
+  AudioFX.set(v);
+  this.classList.toggle('on', v);
+  toast(v ? '音效已开启' : '音效已关闭');
+});
+$('#btn-speak').addEventListener('click', () => {
+  if (speaking) { stopSpeak(); return; }
+  if (!L) return;
+  const rest = L.text.slice(L.idx);
+  if (!speakText(rest, L.lang)) toast('当前浏览器不支持朗读');
+});
+
+$('#r-retry').addEventListener('click', () => { if (L) restartLesson(); });
+$('#r-home').addEventListener('click', () => { exitLesson(); });
+$('#r-next').addEventListener('click', () => {
+  if (!L) return;
+  const list = L.course.lessons;
+  const i = list.findIndex(l => l.id === L.id);
+  if (i >= 0 && i < list.length - 1) {
+    const nextId = list[i + 1].id;
+    L = null;
+    $('#result-overlay').classList.add('hidden');
+    location.hash = '#/lesson/' + nextId;
+  } else {
+    const ci = COURSES.indexOf(L.course);
+    const nxt = COURSES[ci + 1];
+    $('#result-overlay').classList.add('hidden');
+    if (nxt) {
+      L = null;
+      toast('本章通关，进入「' + nxt.name + '」');
+      location.hash = '#/lesson/' + nxt.lessons[0].id;
+    } else {
+      toast('已通关全部章节');
+      location.hash = '#/';
+    }
+  }
+});
+
+
+/* ============ 考核：计时与启动 ============ */
+function examLeft() {
+  if (!L || !L.exam) return 0;
+  if (!L.exam.endsAt) return L.exam.dur;
+  return Math.max(0, Math.round((L.exam.endsAt - Date.now()) / 1000));
+}
+function startExamClock() {
+  if (!L || !L.exam) return;
+  clearInterval(L.timer);
+  L.timer = setInterval(function () {
+    if (!L || !L.active) return;
+    const left = examLeft();
+    $('#s-time').textContent = fmtTime(left);
+    $('#s-time').classList.toggle('danger', left <= 10);
+    $('#progress-fill').style.width = (100 * (1 - left / Math.max(1, L.exam.dur))) + '%';
+    if (left <= 0) { clearInterval(L.timer); finishLesson(); }
+  }, 200);
+}
+function examLessonDef(typ, dur) {
+  if (typ === 'num') return { id: 'exam-num', name: '数字小键盘考核', kind: 'digits', pool: '0123456789.', len: dur * 5 };
+  if (typ === 'eng') return { id: 'exam-eng', name: '英文盲打考核', kind: 'sentences', len: dur * 6 };
+  if (typ === 'zh') return { id: 'exam-zh', name: '中文拼音考核', kind: 'zhsentence', len: dur * 3 };
+  return { id: 'exam-code', name: '代码符号考核', kind: 'codepy', len: dur * 4 };
+}
+function startExam() {
+  if (!License.isPro()) {
+    if (examDur > 60) { toast('免费版仅支持 60 秒考核，激活后解锁 180 / 300 秒'); return; }
+    if (ExamQuota.used() >= 1) { toast('今日免费考核已用完，激活 PRO 可无限次'); return; }
+  }
+  const typ = EXAM_TYPES.filter(function (t) { return t.id === examType; })[0];
+  const def = examLessonDef(examType, examDur);
+  const course = { id: 'exam', no: 'EXAM', name: '限时考核', lang: typ.lang, color: '#f5c451', lessons: [def] };
+  const cl = $('#exam-class').value.trim();
+  if (cl) { const p = Profile.get(); p.cls = cl; Profile.set(p); }
+  beginSession({ course: course, lesson: def }, { dur: examDur, type: examType, endsAt: 0 });
+  toast('考核开始 · ' + examDur + ' 秒后自动交卷');
+}
+function renderExamHist() {
+  const list = Exams.load().slice(0, 8);
+  $('#exam-hist').innerHTML = list.length ? list.map(function (e) {
+    const t = EXAM_TYPES.filter(function (x) { return x.id === e.type; })[0] || { lang: 'num' };
+    return '<div class="me-row"><span class="g" style="color:' + gradeColor(e.grade) + '">' + e.grade + '</span>' +
+      '<span class="nm">' + e.typeName + ' · ' + e.dur + ' 秒' + (e.cls ? ' · ' + e.cls : '') + '</span>' +
+      '<span class="num">' + e.kpm + ' ' + unitLabel(t.lang) + ' · ' + e.acc + '%</span>' +
+      '<span class="num" style="color:var(--dim)">' + fmtDay(e.ts) + '</span></div>';
+  }).join('') : '<div class="me-empty">还没有考核记录，选好题型和时长就可以开始。</div>';
+}
+function renderExam() {
+  const pro = License.isPro();
+  $('#exam-types').innerHTML = EXAM_TYPES.map(function (t) {
+    return '<button class="exam-card' + (t.id === examType ? ' on' : '') + '" data-type="' + t.id + '" style="--cc:' + t.color + '">' +
+      '<div class="ec-bar"></div><h4>' + t.name + '</h4><p>' + t.desc + '</p></button>';
+  }).join('');
+  $$('#exam-types .exam-card').forEach(function (b) {
+    b.addEventListener('click', function () { examType = b.dataset.type; renderExam(); });
+  });
+  $('#exam-durs').innerHTML = [60, 180, 300].map(function (d) {
+    const lock = d > 60 && !pro;
+    return '<button class="dur-btn' + (d === examDur ? ' on' : '') + (lock ? ' locked' : '') + '" data-dur="' + d + '">' +
+      d + ' 秒' + (lock ? '<span class="tag">PRO</span>' : '') + '</button>';
+  }).join('');
+  $$('#exam-durs .dur-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const d = Number(b.dataset.dur);
+      if (d > 60 && !License.isPro()) { toast('180 / 300 秒考核需要 PRO 或机构授权'); return; }
+      examDur = d;
+      renderExam();
+    });
+  });
+  $('#exam-class').value = Profile.cls();
+  $('#exam-status').textContent = pro
+    ? '授权有效 · 不限次数与时长 · 成绩单可导出'
+    : '免费版：每日 1 次 60 秒考核 · 今日剩余 ' + Math.max(0, 1 - ExamQuota.used()) + ' 次';
+  renderExamHist();
+}
+
+/* ============ 数据看板 / 薄弱键 ============ */
+function renderBoard() {
+  const days = 14;
+  const recs = Store.load();
+  const map = {};
+  History.load().concat(Object.keys(recs).map(function (k) { return recs[k]; })).forEach(function (r) { if (r && r.ts) map[r.ts] = r; });
+  const all = Object.keys(map).map(function (k) { return map[k]; });
+  const counts = [];
+  const base = new Date();
+  base.setHours(0, 0, 0, 0);
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(base.getTime() - i * 864e5);
+    const n = all.filter(function (r) { return r.ts && new Date(r.ts).toDateString() === d.toDateString(); }).length;
+    counts.push({ d: d, n: n });
+  }
+  const max = Math.max(1, Math.max.apply(null, counts.map(function (x) { return x.n; })));
+  const sum = counts.reduce(function (a, x) { return a + x.n; }, 0);
+  $('#me-board').innerHTML = '<div class="board">' + counts.map(function (x) {
+    return '<div class="col" title="' + fmtDay(x.d.getTime()) + ' · ' + x.n + ' 次"><i style="height:' + Math.max(3, Math.round(100 * x.n / max)) + '%"></i><span>' + x.d.getDate() + '</span></div>';
+  }).join('') + '</div><div class="board-note">近 14 天练习 ' + sum + ' 次 · 平均 ' + (Math.round(sum / days * 10) / 10) + ' 次/天</div>';
+}
+function renderWeak() {
+  const d = ErrKeys.load();
+  const arr = Object.keys(d).map(function (k) { return { k: k, n: d[k] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 5);
+  if (!arr.length) {
+    $('#me-weak').innerHTML = '<div class="me-empty">还没有错误记录，练几关之后这里会列出最容易按错的键。</div>';
+    return;
+  }
+  const max = arr[0].n;
+  $('#me-weak').innerHTML = arr.map(function (x) {
+    return '<div class="me-row"><span class="nm"><b class="kw">' + (x.k === ' ' ? '空格' : x.k) + '</b></span>' +
+      '<span class="bar"><i style="width:' + Math.round(100 * x.n / max) + '%;background:var(--red)"></i></span>' +
+      '<span class="num">' + x.n + ' 次</span></div>';
+  }).join('');
+}
+function renderProfile() {
+  $('#prof-name').value = Profile.name();
+  $('#prof-class').value = Profile.cls();
+}
+function renderLicense() {
+  const l = License.get();
+  const ok = License.valid();
+  $('#lic-state').textContent = ok ? (l.plan === 'org' ? '机构版' : '个人 PRO') : '免费版';
+  $('#lic-note').innerHTML = ok
+    ? '授权码 <b class="kw">' + l.code + '</b> · ' + (l.term || '年付') + ' · 到期 ' + fmtDay(l.exp) + ' <button class="link-btn" id="lic-off">解除授权</button>'
+    : '免费版：43 关课程 + 每日 1 次 60 秒考核。授权码解锁不限时长、成绩单导出、批量成绩 CSV；机构授权另含班级成绩汇总。试用码：NT-PRO-DEMO-2026（7 天）。';
+  const off = $('#lic-off');
+  if (off) off.addEventListener('click', function () { License.clear(); renderLicense(); toast('已解除授权，回到免费版'); });
+}
+
+/* ============ 导出与备份 ============ */
+function csvRows(rows) {
+  return rows.map(function (r) {
+    return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+  }).join('\r\n');
+}
+function downloadFile(name, text, mime) {
+  const blob = new Blob([mime === 'csv' ? '\ufeff' + text : text], { type: mime === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+}
+function exportCSV() {
+  if (!License.isPro()) { toast('导出成绩需要激活 PRO 或机构授权'); return; }
+  const name = Profile.name() || '学员';
+  const cls = Profile.cls();
+  const rows = [['姓名', '班级', '项目', '关卡', '速度', '单位', '正确率%', '评级', '时间']];
+  const recs = Store.load();
+  COURSES.forEach(function (c) {
+    c.lessons.forEach(function (l) {
+      const r = recs[l.id];
+      if (!r) return;
+      rows.push([name, cls, c.name, l.name, r.kpm, unitLabel(c.lang), r.acc, r.grade, new Date(r.ts).toLocaleString('zh-CN')]);
+    });
+  });
+  Exams.load().forEach(function (e) {
+    const t = EXAM_TYPES.filter(function (x) { return x.id === e.type; })[0] || { lang: 'num' };
+    rows.push([name, cls, '限时考核', e.typeName + ' ' + e.dur + '秒', e.kpm, unitLabel(t.lang), e.acc, e.grade, new Date(e.ts).toLocaleString('zh-CN')]);
+  });
+  downloadFile('打字训练营成绩_' + name + '_' + new Date().toISOString().slice(0, 10) + '.csv', csvRows(rows), 'csv');
+  toast('成绩已导出为 CSV');
+}
+function exportExamSlip() {
+  if (!License.isPro()) { toast('导出成绩单需要激活 PRO 或机构授权'); return; }
+  const e = Exams.load()[0];
+  if (!e) { toast('还没有考核记录'); return; }
+  const t = EXAM_TYPES.filter(function (x) { return x.id === e.type; })[0] || { lang: 'num' };
+  const rows = [
+    ['项目', '内容'],
+    ['姓名', e.name || Profile.name() || '学员'],
+    ['班级/机构', e.cls || Profile.cls() || '—'],
+    ['考核项目', e.typeName],
+    ['时长', e.dur + ' 秒'],
+    ['速度', e.kpm + ' ' + unitLabel(t.lang)],
+    ['正确率', e.acc + '%'],
+    ['评级', e.grade],
+    ['错误数', e.errs],
+    ['总键数', e.total],
+    ['考核时间', new Date(e.ts).toLocaleString('zh-CN')]
+  ];
+  downloadFile('考核成绩单_' + (e.name || Profile.name() || '学员') + '_' + new Date(e.ts).toISOString().slice(0, 10) + '.csv', csvRows(rows), 'csv');
+  toast('成绩单已导出');
+}
+function exportBackup() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.indexOf('numtyper.') === 0) data[k] = localStorage.getItem(k);
+  }
+  downloadFile('打字训练营备份_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'typing-camp', ts: Date.now(), data: data }, null, 2), 'json');
+  toast('已备份 ' + Object.keys(data).length + ' 项数据');
+}
+function importBackup(file) {
+  const fr = new FileReader();
+  fr.onload = function () {
+    try {
+      const obj = JSON.parse(fr.result);
+      const data = obj && obj.data ? obj.data : obj;
+      let n = 0;
+      Object.keys(data || {}).forEach(function (k) {
+        if (k.indexOf('numtyper.') === 0 && typeof data[k] === 'string') { localStorage.setItem(k, data[k]); n++; }
+      });
+      toast('已恢复 ' + n + ' 项数据，正在刷新');
+      setTimeout(function () { location.reload(); }, 800);
+    } catch (err) {
+      toast('备份文件无法解析');
+    }
+  };
+  fr.readAsText(file, 'utf-8');
+}
+
+/* ============ 新增事件绑定 ============ */
+$('#btn-exam').addEventListener('click', function () { location.hash = '#/exam'; });
+$('#band-exam').addEventListener('click', function () { location.hash = '#/exam'; });
+$('#exam-back').addEventListener('click', function () { location.hash = '#/'; });
+$('#exam-start').addEventListener('click', startExam);
+$('#prof-save').addEventListener('click', function () {
+  const p = Profile.get();
+  p.name = $('#prof-name').value.trim();
+  p.cls = $('#prof-class').value.trim();
+  Profile.set(p);
+  toast('档案已保存');
+});
+$('#btn-csv').addEventListener('click', exportCSV);
+$('#btn-backup').addEventListener('click', exportBackup);
+$('#btn-restore').addEventListener('click', function () { $('#file-restore').click(); });
+$('#file-restore').addEventListener('change', function () {
+  if (this.files && this.files[0]) importBackup(this.files[0]);
+});
+$('#lic-apply').addEventListener('click', function () {
+  const r = License.apply($('#lic-input').value);
+  toast(r.msg);
+  if (r.ok) { $('#lic-input').value = ''; renderLicense(); }
+});
+$('#r-export').addEventListener('click', exportExamSlip);
+
+/* ============ 初始化 ============ */
+router();
+</script>
+</body>
+</html>

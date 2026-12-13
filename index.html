@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打字训练营 · 传票翻打与数字小键盘速录训练</title>
+<meta name="description" content="面向财务、会计、银行柜面与财经院校的速录训练工具：6 个章节 43 道关卡，数字小键盘、英文盲打、中文拼音、代码符号，限时考核出成绩单。">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0e1728; --panel:#141f35; --panel2:#1a2740;
+  --line:rgba(255,255,255,.09); --text:#e8eef8; --muted:#8ba0c2; --dim:#5d7194;
+  --gold:#f5c451; --amber:#e58b2e; --teal:#2fb3a0; --green:#46c872; --blue:#4c8dff; --red:#f2645a;
+  --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 460px at 50% -180px, rgba(245,196,81,.10), transparent 70%),
+    radial-gradient(700px 420px at 100% 108%, rgba(76,141,255,.07), transparent 70%);
+  background-repeat:no-repeat;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,18,32,.78);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font-size:10px;color:var(--dim);font-weight:400;letter-spacing:2px}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:13px;color:var(--muted)}
+.nav nav a:hover{color:var(--gold)}
+.nav .cta{background:var(--gold);color:#221a06;font-weight:700;font-size:13px;padding:9px 16px;border-radius:9px;margin-left:6px}
+.nav .cta:hover{filter:brightness(1.06)}
+@media(max-width:820px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding:72px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:44px;line-height:1.24;letter-spacing:-.5px;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:15px;color:var(--muted);max-width:520px;margin-bottom:26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;padding:13px 22px;font-size:14px;font-weight:600;border:1px solid transparent;transition:.16s}
+.btn-gold{background:linear-gradient(180deg,#ffd970,var(--gold));color:#231b07}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(245,196,81,.25)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.22)}
+.hero-note{font-size:12px;color:var(--dim);margin-top:14px}
+
+/* 成绩单卡 */
+.slip{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.slip-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:12px;margin-bottom:14px}
+.slip-top b{font-size:13px;letter-spacing:1px}
+.slip-top span{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.slip-row{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.slip-row span:first-child{color:var(--dim)}
+.slip-row b{font-family:var(--mono);font-weight:600}
+.slip-grade{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.14)}
+.slip-grade .g{font-family:var(--mono);font-size:34px;color:var(--gold);line-height:1}
+.slip-grade .stars{color:var(--gold);letter-spacing:4px;font-size:15px}
+.slip-grade .lb{font-size:10.5px;color:var(--dim);letter-spacing:1.6px;margin-top:4px}
+
+/* 数据条 */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .it{padding:20px 0;text-align:center;border-right:1px solid rgba(255,255,255,.05)}
+.strip .it:last-child{border-right:none}
+.strip .v{font-family:var(--mono);font-size:24px;color:var(--gold)}
+.strip .l{font-size:11.5px;color:var(--dim);letter-spacing:1.2px}
+
+/* section */
+section{padding:64px 0}
+section[id]{scroll-margin-top:80px}
+.sec-head{margin-bottom:34px;max-width:640px}
+.sec-tag{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;color:var(--teal);margin-bottom:10px}
+.sec-head h2{font-size:29px;letter-spacing:-.3px;margin-bottom:10px}
+.sec-head p{color:var(--muted);font-size:14px}
+
+/* pain */
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:15px;margin-bottom:8px}
+.card p{font-size:12.8px;color:var(--muted)}
+.card .ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(245,196,81,.12);color:var(--gold);margin-bottom:14px}
+@media(max-width:900px){.pain{grid-template-columns:1fr}}
+
+/* 章节 */
+.chaps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chap{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:18px;position:relative;overflow:hidden}
+.chap:before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:var(--c)}
+.chap .no{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:2px}
+.chap h4{font-size:15px;margin:6px 0 6px}
+.chap p{font-size:12px;color:var(--muted)}
+.chap .meta{margin-top:12px;font-size:11px;color:var(--dim);font-family:var(--mono)}
+@media(max-width:900px){.chaps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.chaps{grid-template-columns:1fr}}
+
+/* 功能 */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.feat{display:flex;gap:14px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:18px}
+.feat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px;flex:none}
+.feat b{display:block;font-size:14px;margin-bottom:4px}
+.feat span{font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.feats{grid-template-columns:1fr}}
+
+/* 对比表 */
+.cmp{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cmp th,.cmp td{padding:13px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+.cmp th{background:rgba(255,255,255,.03);font-size:12px;color:var(--muted);font-weight:600}
+.cmp td:first-child{color:var(--dim)}
+.cmp td.ours{color:var(--text)}
+.cmp tr:last-child td{border-bottom:none}
+.cmp .yes{color:var(--green)}
+.cmp .no{color:var(--dim)}
+
+/* 定价 */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.price{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.price.hot{border-color:rgba(245,196,81,.55);box-shadow:0 0 0 1px rgba(245,196,81,.18),0 18px 44px rgba(0,0,0,.35)}
+.price .tag{font-size:10.5px;letter-spacing:2px;color:var(--gold);font-family:var(--mono);margin-bottom:10px}
+.price h3{font-size:17px;margin-bottom:6px}
+.price .p{font-family:var(--mono);font-size:32px;color:var(--text);margin:12px 0 2px}
+.price .p small{font-size:12px;color:var(--dim);font-family:var(--sans)}
+.price ul{list-style:none;margin:16px 0 20px;flex:1}
+.price li{font-size:12.8px;color:var(--muted);padding:6px 0 6px 20px;position:relative}
+.price li:before{content:'✓';position:absolute;left:0;color:var(--teal);font-size:11px}
+.price .btn{width:100%;justify-content:center}
+@media(max-width:900px){.pricing{grid-template-columns:1fr}}
+
+/* 步骤 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.step:before{counter-increment:s;content:counter(s);font-family:var(--mono);font-size:12px;color:var(--gold);border:1px solid rgba(245,196,81,.35);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step b{display:block;font-size:14px;margin-bottom:6px}
+.step span{font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:820px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-size:13.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:'+';color:var(--gold);font-family:var(--mono)}
+details[open] summary:after{content:'–'}
+details p{font-size:12.8px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+
+/* 尾部 CTA */
+.final{background:linear-gradient(120deg,rgba(245,196,81,.12),rgba(76,141,255,.08) 55%,transparent);border:1px solid rgba(245,196,81,.2);border-radius:20px;padding:40px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.final h2{font-size:26px;margin-bottom:8px}
+.final p{color:var(--muted);font-size:13.5px;max-width:520px}
+.final .right{margin-left:auto;text-align:center}
+.qr{width:96px;height:96px;border-radius:10px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 6px,rgba(255,255,255,.04) 6px 12px);border:1px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--dim);margin:0 auto 8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:12px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero h1{font-size:32px}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip .it:nth-child(2){border-right:none}
+  .final .right{margin:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#141f35"/><rect x="7" y="7" width="50" height="50" rx="9" fill="none" stroke="#f5c451" stroke-width="3"/><rect x="14" y="14" width="14" height="14" rx="3" fill="#4c8dff"/><rect x="32" y="14" width="14" height="14" rx="3" fill="#46c872"/><rect x="14" y="32" width="14" height="14" rx="3" fill="#4c8dff"/><rect x="32" y="32" width="14" height="14" rx="3" fill="#e58b2e"/></svg>
+      <span>打字训练营<small>TYPING CAMP</small></span>
+    </a>
+    <nav>
+      <a href="#course">课程体系</a>
+      <a href="#feature">功能</a>
+      <a href="#price">价格</a>
+      <a href="#biz">机构方案</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="cta" href="app.html">免费开始练习</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Numpad &nbsp;/&nbsp; Pinyin &nbsp;/&nbsp; English &nbsp;/&nbsp; Code</div>
+      <h1>传票翻打与数字小键盘，<br>练到<em>能上比赛</em>的速度</h1>
+      <p class="lead">6 个章节、43 道关卡，从 1·2·3 触键到财务金额连打，再到英文盲打、中文拼音与代码标签语句。每关三星评级、逐关解锁，限时考核直接出成绩单——学完能看见进步，教完能交出数据。</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="app.html">免费开始练习 →</a>
+        <a class="btn btn-ghost" href="#biz">看机构方案</a>
+      </div>
+      <div class="hero-note">无需注册 · 打开网页即练 · 数据保存在本机，可导出成绩 CSV 与备份</div>
+    </div>
+    <div class="slip" aria-label="成绩单示例">
+      <div class="slip-top"><b>限时考核 · 成绩单</b><span>EXAM / 60s</span></div>
+      <div class="slip-row"><span>姓名</span><b>示例学员</b></div>
+      <div class="slip-row"><span>班级 / 机构</span><b>会计 2401</b></div>
+      <div class="slip-row"><span>考核项目</span><b>数字小键盘</b></div>
+      <div class="slip-row"><span>速度</span><b>218 键/分</b></div>
+      <div class="slip-row"><span>正确率</span><b>98.6%</b></div>
+      <div class="slip-row"><span>错误数</span><b>3</b></div>
+      <div class="slip-grade">
+        <div><div class="lb">GRADE</div><div class="g">S</div></div>
+        <div style="text-align:right"><div class="stars">★★★</div><div class="lb">示例数据</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="it"><div class="v">6</div><div class="l">章节</div></div>
+    <div class="it"><div class="v">43</div><div class="l">关卡</div></div>
+    <div class="it"><div class="v">4</div><div class="l">技能方向</div></div>
+    <div class="it"><div class="v">0</div><div class="l">安装步骤</div></div>
+  </div>
+</div>
+
+<section id="pain">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">WHY</div>
+      <h2>练速录这件事，卡住的从来不是努力</h2>
+      <p>老练习软件界面停留在十年前，纸质题库练完没有数据，学生练没练、错在哪，老师全靠猜。</p>
+    </div>
+    <div class="pain">
+      <div class="card">
+        <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9h12M6 15h7"/></svg></div>
+        <h3>界面老旧，练不下去</h3>
+        <p>灰底黑字、没有反馈，练五分钟就想关掉；没有进度感，也看不到自己比昨天快了多少。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg></div>
+        <h3>练完没有数据</h3>
+        <p>纸质传票练一叠，速度快慢、错在哪个键全凭感觉，教学复盘没有依据，考核也没有统一标准。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>没有考试场景</h3>
+        <p>平时慢慢打还行，一上比赛或岗前考核就手抖；缺少限时、不可撤销的真实压力练习。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="course">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">CURRICULUM</div>
+      <h2>六个章节，从触键到实战</h2>
+      <p>顺序解锁，每关三颗星；也可以开启跳关模式直接练薄弱环节。</p>
+    </div>
+    <div class="chaps">
+      <div class="chap" style="--c:#4c8dff"><div class="no">01</div><h4>数字入门</h4><p>1·2·3 触键、4·5·6 基准位、7·8·9 伸展、0 与小数点、基准位循环、上下排交替</p><div class="meta">8 关 · 键/分</div></div>
+      <div class="chap" style="--c:#46c872"><div class="no">02</div><h4>数字进阶</h4><p>两位三位连打、四位数与不定长、无间隔冲刺、小数与符号混编</p><div class="meta">7 关 · 键/分</div></div>
+      <div class="chap" style="--c:#e58b2e"><div class="no">03</div><h4>财务实战</h4><p>金额录入、财务凭证、传票翻打、日期录入、大额凭证、综合速录</p><div class="meta">8 关 · 键/分</div></div>
+      <div class="chap" style="--c:#3fc8d8"><div class="no">04</div><h4>英文盲打</h4><p>字母基调、高频单词、短语、句子与短文、数字混排、长段耐力</p><div class="meta">7 关 · 词/分</div></div>
+      <div class="chap" style="--c:#f5c451"><div class="no">05</div><h4>中文拼音</h4><p>单字、词组、成语、诗词名句、句子综合、姓氏地名、段落长打</p><div class="meta">7 关 · 字/分</div></div>
+      <div class="chap" style="--c:#b07cf0"><div class="no">06</div><h4>代码手感</h4><p>括号与符号、Python / JavaScript 片段、HTML 标签、SQL 与终端命令</p><div class="meta">6 关 · 键/分</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="feature">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">FEATURES</div>
+      <h2>练的时候有指法，练完有数据</h2>
+      <p>指法高亮、虚拟键盘、汉字提示、错键分析——不用老师盯，也能练对。</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><span class="dot"></span><div><b>五指配色指法提示</b><span>每个字符标出该用哪根手指，小键盘与 QWERTY 同步高亮下一个键。</span></div></div>
+      <div class="feat"><span class="dot"></span><div><b>三星评级与逐关解锁</b><span>按项目分档设阈值（键/分、词/分、字/分），评级与正确率双重门槛。</span></div></div>
+      <div class="feat"><span class="dot"></span><div><b>限时考核</b><span>60 / 180 / 300 秒，考核中不可撤销、不可重打，时间到自动交卷。</span></div></div>
+      <div class="feat"><span class="dot"></span><div><b>成绩单与批量导出</b><span>单人成绩单、全班成绩 CSV，含姓名、班级、速度、正确率、评级。</span></div></div>
+      <div class="feat"><span class="dot"></span><div><b>薄弱键位分析</b><span>统计最容易按错的键，练完直接知道下一轮该补哪里。</span></div></div>
+      <div class="feat"><span class="dot"></span><div><b>可备份、可迁移</b><span>成绩与档案一键导出 JSON，换电脑或重装也不丢进度。</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">COMPARE</div>
+      <h2>和常见练习方式比</h2>
+    </div>
+    <table class="cmp">
+      <thead><tr><th>对比项</th><th>纸质传票 / 老软件</th><th class="ours">打字训练营</th></tr></thead>
+      <tbody>
+        <tr><td>指法指导</td><td class="no">靠老师口头讲</td><td class="yes">每键标注手指，键盘高亮</td></tr>
+        <tr><td>进度与激励</td><td class="no">无进度、无评级</td><td class="yes">43 关三星 + 章节探索度</td></tr>
+        <tr><td>成绩数据</td><td class="no">手工记录、易丢</td><td class="yes">本地留存 + CSV 导出</td></tr>
+        <tr><td>考核场景</td><td class="no">自己掐表</td><td class="yes">限时考核、自动交卷、成绩单</td></tr>
+        <tr><td>部署成本</td><td class="no">装客户端、配环境</td><td class="yes">浏览器打开即用</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">PRICING</div>
+      <h2>先免费练，觉得值再付费</h2>
+      <p>免费版包含全部 43 关课程与每日 1 次 60 秒考核，足够判断是否适合自己。</p>
+    </div>
+    <div class="pricing">
+      <div class="price">
+        <div class="tag">FREE</div>
+        <h3>免费版</h3>
+        <div class="p">¥0</div>
+        <ul>
+          <li>6 章节 43 关完整课程</li>
+          <li>三星评级与逐关解锁</li>
+          <li>每日 1 次 60 秒考核</li>
+          <li>本机成绩记录</li>
+        </ul>
+        <a class="btn btn-ghost" href="app.html">直接开始</a>
+      </div>
+      <div class="price hot">
+        <div class="tag">PRO · 推荐</div>
+        <h3>个人 PRO</h3>
+        <div class="p">¥6.9<small> 起 / 月</small></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px">
+          <div style="border:1px solid var(--line);border-radius:9px;padding:9px 4px;text-align:center;background:rgba(255,255,255,.02)">
+            <b style="display:block;font-size:15px">¥6.9</b><span style="font-size:11px;color:var(--dim)">月付 · 30 天</span>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:9px;padding:9px 4px;text-align:center;background:rgba(255,255,255,.02)">
+            <b style="display:block;font-size:15px">¥16.9</b><span style="font-size:11px;color:var(--dim)">季付 · 90 天</span>
+          </div>
+          <div style="border:1px solid rgba(245,196,81,.55);border-radius:9px;padding:9px 4px;text-align:center;background:rgba(245,196,81,.09)">
+            <b style="display:block;font-size:15px;color:var(--gold)">¥59.9</b><span style="font-size:11px;color:var(--gold)">年付 · 省 28%</span>
+          </div>
+        </div>
+        <ul>
+          <li>不限次数与时长考核</li>
+          <li>成绩单导出（CSV）</li>
+          <li>全部成绩批量导出</li>
+          <li>薄弱键位分析</li>
+          <li>数据备份与迁移</li>
+        </ul>
+        <a class="btn btn-gold" href="#buy">选择套餐 · 年付 ¥59.9 最省</a>
+        <div style="text-align:center;font-size:11.5px;color:var(--dim);margin-top:8px">年付折合 ¥5.0/月，比月付省 ¥22.9</div>
+        <a href="app.html" style="display:block;text-align:center;font-size:12px;color:var(--dim);margin-top:10px;text-decoration:none">先免费用 7 天 →</a>
+      </div>
+      <div class="price">
+        <div class="tag">INSTITUTION</div>
+        <h3>机构 / 院校版</h3>
+        <div class="p">¥2,980<small> / 年</small></div>
+        <ul>
+          <li>50 个学员席位</li>
+          <li>班级码与成绩汇总</li>
+          <li>教师端成绩看板</li>
+          <li>题库与章节定制</li>
+          <li>部署到校内部署页 / 内网</li>
+        </ul>
+        <a class="btn btn-ghost" href="#biz">预约演示</a>
+      </div>
+    </div>
+    <div class="hero-note" style="margin-top:14px">价格为建议定价，可按机构规模与部署方式调整；学生个人可申请教育优惠。</div>
+
+    <div id="buy" style="margin-top:22px;border:1px solid rgba(245,196,81,.28);background:linear-gradient(180deg,rgba(245,196,81,.07),rgba(20,31,53,.6));border-radius:16px;padding:22px;display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+      <div style="flex:0 0 auto;text-align:center">
+        <div style="position:relative;width:148px;height:148px"><img src="pay.png" alt="微信收款码" onerror="this.style.display='none';document.getElementById('pay-ph').style.display='flex'" style="width:148px;height:148px;border-radius:12px;background:#0f1a2c;display:block;object-fit:contain"><div id="pay-ph" style="display:none;position:absolute;inset:0;border:1px dashed rgba(245,196,81,.45);border-radius:12px;align-items:center;justify-content:center;text-align:center;font-size:11.5px;color:var(--dim);line-height:1.7;padding:10px">收款码位置<br>把 pay.png<br>放在同目录</div></div>
+        <div style="font-size:11px;color:var(--dim);margin-top:8px">微信扫码 · 备注后 4 位</div>
+      </div>
+      <div style="flex:1 1 320px;min-width:260px">
+        <h3 style="margin:0 0 8px;font-size:19px">付款与开通 · 2 小时内发码</h3>
+        <ol style="margin:0 0 10px;padding-left:20px;font-size:13.5px;line-height:2;color:var(--muted)">
+          <li>微信扫码，按所选套餐付款：<b style="color:var(--gold)">月付 ¥6.9 / 季付 ¥16.9 / 年付 ¥59.9</b>，备注填<b>套餐 + 微信号</b>（例：年付+lin8821）；</li>
+          <li>截图发到微信 <b style="color:var(--text)">【填你的微信号】</b>，说明“训练营 PRO”；</li>
+          <li>核对后 2 小时内发对应时长的授权码，在“我的成绩 → 授权中心”输入即开通 30 / 90 / 365 天。</li>
+        </ol>
+        <div style="font-size:12.5px;color:var(--dim)">机构采购 / 需要发票与合同，请走<a href="#biz" style="color:var(--gold)">机构方案</a>；7 天内未激活可原路退款。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="biz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">FOR SCHOOLS</div>
+      <h2>机构怎么落地：三步开课</h2>
+      <p>不需要机房统一安装，不需要学生注册账号；一台能开浏览器的电脑就能练。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>导入名单</b><span>把班级名单交给我们就行；也可让学生自己在「我的成绩」里填姓名与班级代码。</span></div>
+      <div class="step"><b>发链接开练</b><span>一个网址发给学生，课后自主练；课堂上用「限时考核」做随堂测验。</span></div>
+      <div class="step"><b>收成绩单</b><span>学生导出成绩单或全班 CSV，老师汇总排名、看薄弱键位，针对性补练。</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>没有小键盘（笔记本）能练吗？</summary><p>可以。数字章节同时支持主键盘数字行，指法图会提示对应的手指；想练传票翻打建议外接一个数字小键盘。</p></details>
+      <details><summary>成绩存在哪里？会不会丢？</summary><p>默认存在本机浏览器（localStorage），清理浏览器数据会丢。建议在「我的成绩 → 档案与数据」里定期导出备份，换设备时恢复即可。</p></details>
+      <details><summary>考核和普通练习有什么区别？</summary><p>考核是限时的：时间到自动交卷，过程中不能撤销、不能重打，输出的是成绩单而不是关卡星级，更接近比赛和岗前测试。</p></details>
+      <details><summary>机构版和个人版差别在哪？</summary><p>个人版解决自己练；机构版多了班级码、成绩汇总、教师看板和题库定制，按席位授权，适合院校与培训班的批量教学。</p></details>
+      <details><summary>支持中文拼音怎么练？</summary><p>拼音章节把汉字与拼音对照显示，拼音连续输入不需空格，打完一个字的拼音自动点亮下一个汉字，速度按字/分统计。</p></details>
+      <details><summary>能定制题库吗？</summary><p>机构版可按课程大纲导入自定义文本（如本校传票样式、专业术语），也可以调整评级阈值与章节顺序。</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2>今天先练 10 分钟</h2>
+        <p>打开就能练，不用注册。练完一关你会看到自己的键/分和星级——比昨天快一点，就是最好的开始。</p>
+      </div>
+      <div class="right">
+        <div class="qr">微信二维码<br>（待替换）</div>
+        <div style="font-size:11px;color:var(--dim)">机构演示 / 批量授权</div>
+      </div>
+      <a class="btn btn-gold" href="app.html">进入训练营 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>打字训练营 · 数字小键盘 / 英文 / 中文拼音 / 代码 · 单文件网页版</div>
+    <div>课程结构参考 Type.fun · 成绩与档案保存在本机浏览器</div>
+  </div>
+</footer>
+
+</body>
+</html>
